@@ -12,6 +12,20 @@
 .nav-burger { background: none; border: 0; font: inherit; min-width: 44px; min-height: 44px; }
 .nav-burger:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 @media (max-width: 860px) { .main-nav.open { display: block; } }
+/* Переключатель языка RU / EN / UA */
+.lang-switch { display: flex; gap: 2px; margin-left: 10px; flex: 0 0 auto; }
+.lang-switch button {
+  background: none; border: 1px solid transparent; color: var(--muted);
+  font: inherit; font-size: 13px; font-weight: 700; letter-spacing: .08em;
+  padding: 6px 8px; border-radius: 6px; cursor: pointer; min-height: 36px;
+}
+.lang-switch button:hover { color: var(--text); }
+.lang-switch button.active { color: var(--accent); border-color: var(--accent); }
+.lang-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 860px) { .lang-switch { margin-left: 4px; } .lang-switch button { padding: 6px 5px; font-size: 12px; } }
+/* Языковые блоки в новостях (EN/RU/UA абзацы) — виден только активный язык */
+[data-lang-block] { display: none; }
+html[lang="ru"] [data-lang-block="ru"], html[lang="en"] [data-lang-block="en"], html[lang="uk"] [data-lang-block="uk"] { display: block; }
 </style>
 <style>
 /* 7th ID Vikings PVE — официальный сайт (прототип)
@@ -229,6 +243,11 @@ h2.sec::after { content: ""; display: block; width: 64px; height: 3px; backgroun
       <img class="emblem" src="emblem.png" alt="Круглый шеврон 7th ID Vikings — бородатый викинг в рогатом шлеме и скрещённые топоры" width="48" height="48">
       <span class="brand-name">7th ID<small>Vikings PVE</small></span>
     </a>
+    <div class="lang-switch" role="group" aria-label="Language / Язык / Мова">
+      <button type="button" data-setlang="ru" class="active" aria-label="Русский">RU</button>
+      <button type="button" data-setlang="en" aria-label="English">EN</button>
+      <button type="button" data-setlang="uk" aria-label="Українська">UA</button>
+    </div>
     <button class="nav-burger" type="button" id="nav-burger" aria-label="Меню" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
     <nav class="main-nav" id="main-nav">
       <ul>
@@ -253,6 +272,7 @@ h2.sec::after { content: ""; display: block; width: 64px; height: 3px; backgroun
     <p class="tagline">Штаб подразделения и дом PVE-сервера DayZ: собственный набор модулей, живая медицина, дроны-разведчики и события в Черноруссии.</p>
     <div class="btn-row">
       <a class="btn primary" href="status.html">Статус сервера</a>
+      <a class="btn" href="https://discord.gg/WFdw2T3Bf">Discord подразделения</a>
       <a class="btn" href="#trailer">Смотреть трейлер</a>
       <a class="btn" href="modules.html">Наши модули</a>
       <a class="btn" href="https://github.com/vikingsas/DayZ">GitHub проекта</a>
@@ -329,9 +349,9 @@ h2.sec::after { content: ""; display: block; width: 64px; height: 3px; backgroun
 
   <section class="block">
     <h2 class="sec">Сообщество</h2>
-    <p class="sec-sub">С 1 декабря 2026 года сервер открыт для игроков: адрес подключения и коллекция модов — на странице <a href="status.html">статуса сервера</a>. Разработка набора 7th ID открыта в репозитории проекта: там живут код, аудиты и планы подразделения.</p>
+    <p class="sec-sub">С 1 декабря 2026 года сервер открыт для игроков: адрес подключения и коллекция модов — на странице <a href="status.html">статуса сервера</a>. Живая жизнь подразделения — в нашем Discord: новости, объявления, поддержка игроков и голосовые каналы для совместных вылазок. Разработка набора 7th ID открыта в репозитории проекта: там живут код, аудиты и планы подразделения.</p>
     <div class="btn-row" style="justify-content:flex-start">
-      <a class="btn primary" href="https://discord.gg/WFdw2T3Bf" target="_blank" rel="noopener">Наш Discord — discord.gg/WFdw2T3Bf</a>
+      <a class="btn primary" href="https://discord.gg/WFdw2T3Bf">Discord: discord.gg/WFdw2T3Bf</a>
       <a class="btn" href="https://github.com/vikingsas/DayZ">Репозиторий на GitHub</a>
       <a class="btn" href="team.html">Познакомиться с командой</a>
     </div>
@@ -349,17 +369,19 @@ h2.sec::after { content: ""; display: block; width: 64px; height: 3px; backgroun
 
     <div class="news-item">
       <time>8 декабря 2026</time>
-      <h3>Премьера трейлера: 7th ID VIKINGS — THE REASON WE SURVIVE / Trailer premiere: THE REASON WE SURVIVE</h3>
-      <p><strong>EN:</strong> The new official trailer of the project is live on the <a href="index.html">front page</a>. Two minutes, five acts: a world after the catastrophe, loneliness, the campfire where brotherhood begins, the road — and coming home. The main version has no voiceover: the story is told by the music of Northern Ashes alone, whose chorus carries the film's title — "You're the reason we survive". Alone, you survive. Together, you live.</p>
-      <p style="margin-top:10px"><strong>RU:</strong> Новый официальный трейлер проекта опубликован на <a href="index.html">главной странице</a> сайта. Две минуты, пять актов: мир после катастрофы, одиночество, костёр, у которого рождается братство, дорога — и возвращение домой. Главная версия — без закадрового голоса: историю ведёт только музыка Northern Ashes, в припеве которой звучит название фильма — «You're the reason we survive». В одиночку ты выживаешь. Вместе — ты живёшь.</p>
+      <h3>Премьера трейлера: 7th ID VIKINGS — THE REASON WE SURVIVE</h3>
+      <p data-lang-block="en">The new official trailer of the project is live on the <a href="index.html">front page</a>. Two minutes, five acts: a world after the catastrophe, loneliness, the campfire where brotherhood begins, the road — and coming home. The main version has no voiceover: the story is told by the music of Northern Ashes alone, whose chorus carries the film's title — "You're the reason we survive". Alone, you survive. Together, you live.</p>
+      <p data-lang-block="ru">Новый официальный трейлер проекта опубликован на <a href="index.html">главной странице</a> сайта. Две минуты, пять актов: мир после катастрофы, одиночество, костёр, у которого рождается братство, дорога — и возвращение домой. Главная версия — без закадрового голоса: историю ведёт только музыка Northern Ashes, в припеве которой звучит название фильма — «You're the reason we survive». В одиночку ты выживаешь. Вместе — ты живёшь.</p>
+      <p data-lang-block="uk">Новий офіційний трейлер проєкту опубліковано на <a href="index.html">головній сторінці</a> сайту. Дві хвилини, п'ять актів: світ після катастрофи, самотність, вогнище, біля якого народжується братерство, дорога — і повернення додому. Головна версія — без закадрового голосу: історію веде лише музика Northern Ashes, у приспіві якої звучить назва фільму — «You're the reason we survive». Наодинці ти виживаєш. Разом — ти живеш.</p>
     </div>
 
     <div class="news-item">
       <time>5 декабря 2026</time>
-      <h3>Четыре мода вернулись на сервер / Four mods are back on the server</h3>
-      <p><strong>EN:</strong> Four mods are back on the server! BoomLay's Craftables, BoomLay's Things (craftable furniture), TWK Craftables and BS Base Building have returned to the live server. The server now runs 51 mods. Also new: Forward Operator Gear (FOG) equipment now spawns in loot across Chernarus, and the BSBB Blueprint can be found in rare loot or bought from the Tools trader. Happy surviving!</p>
-      <p style="margin-top:10px"><strong>RU:</strong> На сервер вернулись четыре мода! BoomLay's Craftables, BoomLay's Things (крафтящаяся мебель), TWK Craftables и BS Base Building снова в составе боевого сервера. Теперь на сервере 51 мод. И ещё: снаряжение Forward Operator Gear (FOG) теперь спавнится в луте по всему Черноруси, а чертёж BSBB можно найти в редком луте или купить у трейдера инструментов. Удачного выживания!</p>
-      <p style="margin-top:10px">Рецепты новых крафтовых модов — в новом разделе <a href="guides.html">«Гайды»</a>.</p>
+      <h3>Четыре мода вернулись на сервер</h3>
+      <p data-lang-block="en">Four mods are back on the server! BoomLay's Craftables, BoomLay's Things (craftable furniture), TWK Craftables and BS Base Building have returned to the live server. The server now runs 51 mods. Also new: Forward Operator Gear (FOG) equipment now spawns in loot across Chernarus, and the BSBB Blueprint can be found in rare loot or bought from the Tools trader. Happy surviving!</p>
+      <p data-lang-block="ru">На сервер вернулись четыре мода! BoomLay's Craftables, BoomLay's Things (крафтящаяся мебель), TWK Craftables и BS Base Building снова в составе боевого сервера. Теперь на сервере 51 мод. И ещё: снаряжение Forward Operator Gear (FOG) теперь спавнится в луте по всему Черноруси, а чертёж BSBB можно найти в редком луте или купить у трейдера инструментов. Удачного выживания!</p>
+      <p data-lang-block="uk">На сервер повернулися чотири моди! BoomLay's Craftables, BoomLay's Things (меблі, що крафтяться), TWK Craftables і BS Base Building знову у складі бойового сервера. Тепер на сервері 51 мод. І ще: спорядження Forward Operator Gear (FOG) тепер спавниться в луті по всій Чорнорусії, а креслення BSBB можна знайти в рідкісному луті або купити у трейдера інструментів. Вдалого виживання!</p>
+      <p style="margin-top:10px" data-i18n="news-recipes-note">Рецепты новых крафтовых модов — в новом разделе <a href="guides.html">«Гайды»</a>.</p>
     </div>
 
     <div class="news-item">
@@ -746,7 +768,7 @@ h2.sec::after { content: ""; display: block; width: 64px; height: 3px; backgroun
 <footer class="site-footer">
   <div class="wrap footer-in">
     <div>© 2026 7th ID Vikings. Fan-проект, не аффилирован с Bohemia Interactive.</div>
-    <div class="right">Разработка: <a href="https://github.com/vikingsas/DayZ">github.com/vikingsas/DayZ</a></div>
+    <div class="right">Discord: <a href="https://discord.gg/WFdw2T3Bf">discord.gg/WFdw2T3Bf</a> · Разработка: <a href="https://github.com/vikingsas/DayZ">github.com/vikingsas/DayZ</a></div>
   </div>
 </footer>
 
@@ -773,6 +795,7 @@ h2.sec::after { content: ""; display: block; width: 64px; height: 3px; backgroun
         if (m) set("st-updated", parseInt(m[3], 10) + " " + MONTHS[parseInt(m[2], 10) - 1] + " " + m[1] + ", " + m[4] + ":" + m[5] + " (AST)");
       }
       set("st-note", d.note);
+      if (window.__recollectI18n) window.__recollectI18n();
     })
     .catch(function () { /* остаются вшитые значения */ });
 })();
@@ -805,7 +828,7 @@ h2.sec::after { content: ""; display: block; width: 64px; height: 3px; backgroun
     pages.forEach(function (pg) {
       var on = pg.getAttribute("data-page") === name;
       pg.style.display = on ? "" : "none";
-      if (on) { found = true; document.title = pg.getAttribute("data-title"); }
+      if (on) { found = true; document.title = window.__pageTitle ? window.__pageTitle(name, pg.getAttribute("data-title")) : pg.getAttribute("data-title"); }
     });
     if (!found) { show("index", false); return; }
     navLinks.forEach(function (a) {
@@ -831,5 +854,418 @@ h2.sec::after { content: ""; display: block; width: 64px; height: 3px; backgroun
 })();
 </script>
 
+<script>
+// ===== Трёхъязычие RU / EN / UA (украинская локаль — uk) =====
+// Перевод — заменой текстовых узлов по словарю; исходный русский текст
+// каждого узла запоминается при первом проходе, поэтому переключение
+// обратимо и работает для всех страниц внутри файла.
+(function () {
+  var DICT = {
+  // --- Шапка / навигация ---
+  "Главная": ["Home", "Головна"],
+  "Новости": ["News", "Новини"],
+  "Гайды": ["Guides", "Гайди"],
+  "Статус сервера": ["Server status", "Статус сервера"],
+  "Модули": ["Modules", "Модулі"],
+  "Правила": ["Rules", "Правила"],
+  "Команда": ["Team", "Команда"],
+  "Благодарности": ["Credits", "Подяки"],
+  // --- Главная: герой ---
+  "Штаб подразделения и дом PVE-сервера DayZ: собственный набор модулей, живая медицина, дроны-разведчики и события в Черноруссии.": ["Unit headquarters and home of the DayZ PVE server: our own module suite, living medicine, scout drones and events in Chernarus.", "Штаб підрозділу та дім PVE-сервера DayZ: власний набір модулів, жива медицина, дрони-розвідники та події в Чорнорусії."],
+  "Discord подразделения": ["Unit Discord", "Discord підрозділу"],
+  "Смотреть трейлер": ["Watch the trailer", "Дивитися трейлер"],
+  "Наши модули": ["Our modules", "Наші модулі"],
+  "GitHub проекта": ["Project GitHub", "GitHub проєкту"],
+  // --- Главная: трейлер ---
+  "Официальный трейлер": ["Official trailer", "Офіційний трейлер"],
+  "Двухминутный фильм о мире, потерявшем всё, и о людях, которые нашли друг друга: от пустых улиц и одинокого костра — к братству, флагу и возвращению домой. Главная версия — без закадрового голоса: историю ведёт только музыка Northern Ashes и живые звуки Черноруссии.": ["A two-minute film about a world that lost everything and the people who found each other: from empty streets and a lonely campfire — to brotherhood, the flag and coming home. The main version has no voiceover: the story is told only by the music of Northern Ashes and the living sounds of Chernarus.", "Двохвилинний фільм про світ, що втратив усе, і про людей, які знайшли одне одного: від порожніх вулиць і самотнього вогнища — до братерства, прапора й повернення додому. Головна версія — без закадрового голосу: історію веде лише музика Northern Ashes і живі звуки Чорнорусії."],
+  "«7th ID VIKINGS — THE REASON WE SURVIVE» · 2:00 · музыка — Northern Ashes, без закадрового голоса · премьера 8 декабря 2026": ["“7th ID VIKINGS — THE REASON WE SURVIVE” · 2:00 · music — Northern Ashes, no voiceover · premiered December 8, 2026", "«7th ID VIKINGS — THE REASON WE SURVIVE» · 2:00 · музика — Northern Ashes, без закадрового голосу · прем'єра 8 грудня 2026"],
+  "Ваш браузер не поддерживает встроенное видео —": ["Your browser does not support embedded video —", "Ваш браузер не підтримує вбудоване відео —"],
+  "открыть трейлер файлом (MP4)": ["open the trailer as a file (MP4)", "відкрити трейлер файлом (MP4)"],
+  "В одиночку ты выживаешь. Вместе — ты живёшь.": ["Alone, you survive. Together, you live.", "Наодинці ти виживаєш. Разом — ти живеш."],
+  // --- Главная: о сервере ---
+  "О сервере": ["About the server", "Про сервер"],
+  "«7th ID Vikings PVE» — дружеский PVE-сервер DayZ (версия игры 1.30, карта — Черноруссия). Сервер работает на собственном наборе модулей 7th ID, который разрабатывает и проверяет команда проекта: каждое изменение проходит аудит кода и игровые тесты на стенде, прежде чем попасть на боевой сервер.": ["“7th ID Vikings PVE” is a friendly DayZ PVE server (game version 1.30, map — Chernarus). The server runs the unit's own 7th ID module suite, developed and verified by the project team: every change passes a code audit and in-game bench tests before it reaches the live server.", "«7th ID Vikings PVE» — дружній PVE-сервер DayZ (версія гри 1.30, карта — Чорнорусія). Сервер працює на власному наборі модулів 7th ID, який розробляє та перевіряє команда проєкту: кожна зміна проходить аудит коду й ігрові тести на стенді, перш ніж потрапити на бойовий сервер."],
+  "Режим PVE": ["PVE mode", "Режим PVE"],
+  "Никаких убийств игроков: противники — заражённые, рейдеры-боты, дикие события и сам Чернорусский климат. Яркие ночи и отключённый расход выносливости делают выживание честным, а не утомительным.": ["No player killing: your enemies are the infected, raider bots, wild events and the Chernarussian climate itself. Bright nights and disabled stamina drain make survival fair rather than exhausting.", "Жодних вбивств гравців: противники — заражені, рейдери-боти, дикі події та сам чорноруський клімат. Яскраві ночі й вимкнена витрата витривалості роблять виживання чесним, а не виснажливим."],
+  "Свои модули": ["Our own modules", "Власні модулі"],
+  "Медицина, подавление огнём, регистрация попаданий по зонам тела, слух ботов с учётом глушителей, FPV-дрон Scout-01 и меню подразделения — всё это собственный код 7th ID, а не сборная солянка.": ["Medicine, suppression fire, hit registration by body zone, bot hearing that accounts for suppressors, the Scout-01 FPV drone and the unit menu — all of it is 7th ID's own code, not a random modpack.", "Медицина, придушення вогнем, реєстрація влучань по зонах тіла, слух ботів з урахуванням глушників, FPV-дрон Scout-01 і меню підрозділу — усе це власний код 7th ID, а не збірна солянка."],
+  "События и техника": ["Events and vehicles", "Події та техніка"],
+  "Орды и конвои с метками на карте, мутант в заражённых зонах, а для души — Harley-Davidson Fat Boy 1991 года. Шевроны подразделения носят на форме — как положено.": ["Hordes and convoys marked on the map, a mutant in contaminated zones, and for the soul — a 1991 Harley-Davidson Fat Boy. Unit patches are worn on the uniform — as they should be.", "Орди й конвої з позначками на карті, мутант у заражених зонах, а для душі — Harley-Davidson Fat Boy 1991 року. Шеврони підрозділу носять на формі — як належить."],
+  // --- Главная: новости ---
+  "Последние новости": ["Latest news", "Останні новини"],
+  "Коротко о главном — полная лента на странице": ["The short version — the full feed is on the", "Коротко про головне — повна стрічка на сторінці"],
+  "новостей": ["news page", "новин"],
+  "8 декабря 2026": ["December 8, 2026", "8 грудня 2026"],
+  "5 декабря 2026": ["December 5, 2026", "5 грудня 2026"],
+  "1 декабря 2026": ["December 1, 2026", "1 грудня 2026"],
+  "21 ноября 2026": ["November 21, 2026", "21 листопада 2026"],
+  "20 ноября 2026": ["November 20, 2026", "20 листопада 2026"],
+  "Премьера трейлера: 7th ID VIKINGS — THE REASON WE SURVIVE": ["Trailer premiere: 7th ID VIKINGS — THE REASON WE SURVIVE", "Прем'єра трейлера: 7th ID VIKINGS — THE REASON WE SURVIVE"],
+  "Новый официальный трейлер проекта — уже на": ["The project's new official trailer is now on the", "Новий офіційний трейлер проєкту — вже на"],
+  "главной странице": ["front page", "головній сторінці"],
+  ". Две минуты истории без единого слова за кадром: только музыка Northern Ashes. Alone, you survive. Together, you live.": [". Two minutes of story without a single spoken word: only the music of Northern Ashes. Alone, you survive. Together, you live.", ". Дві хвилини історії без жодного слова за кадром: лише музика Northern Ashes. Alone, you survive. Together, you live."],
+  "Четыре мода вернулись на сервер — теперь их 51": ["Four mods are back on the server — now there are 51", "Чотири моди повернулися на сервер — тепер їх 51"],
+  "BoomLay's Craftables, BoomLay's Things, TWK Craftables и BS Base Building снова в составе. Снаряжение FOG теперь спавнится в луте, а чертёж BSBB можно найти в редком луте или купить у трейдера инструментов. Подробности — на странице": ["BoomLay's Craftables, BoomLay's Things, TWK Craftables and BS Base Building are back in the lineup. FOG equipment now spawns in loot, and the BSBB blueprint can be found in rare loot or bought from the tools trader. Details — on the", "BoomLay's Craftables, BoomLay's Things, TWK Craftables і BS Base Building знову у складі. Спорядження FOG тепер спавниться в луті, а креслення BSBB можна знайти в рідкісному луті або купити у трейдера інструментів. Подробиці — на сторінці"],
+  "Сервер открыт: 7th ID Vikings PVE/PVP": ["Server is open: 7th ID Vikings PVE/PVP", "Сервер відкрито: 7th ID Vikings PVE/PVP"],
+  "Сервер вышел в публичную эксплуатацию на арендованном узле в Монреале: релизный состав RC1, 50 модов официальной коллекции Steam — и официальный трейлер уже на главной странице.": ["The server entered public operation on a rented node in Montreal: the RC1 release lineup, 50 mods of the official Steam collection — and the official trailer is already on the front page.", "Сервер вийшов у публічну експлуатацію на орендованому вузлі в Монреалі: релізний склад RC1, 50 модів офіційної колекції Steam — і офіційний трейлер уже на головній сторінці."],
+  "Полный состав 7th ID — на боевом сервере": ["The full 7th ID suite — on the live server", "Повний склад 7th ID — на бойовому сервері"],
+  "Весь проверенный на стенде набор модулей подразделения развёрнут на основном сервере.": ["The unit's entire bench-verified module suite has been deployed to the main server.", "Весь перевірений на стенді набір модулів підрозділу розгорнуто на основному сервері."],
+  "Harley-Davidson Fat Boy выехал на дороги Черноруссии": ["Harley-Davidson Fat Boy hits the roads of Chernarus", "Harley-Davidson Fat Boy виїхав на дороги Чорнорусії"],
+  "Мотоцикл доступен на сервере, вид от третьего лица на нём работает.": ["The motorcycle is available on the server, and the third-person view works on it.", "Мотоцикл доступний на сервері, вигляд від третьої особи на ньому працює."],
+  // --- Главная: сообщество ---
+  "Сообщество": ["Community", "Спільнота"],
+  "С 1 декабря 2026 года сервер открыт для игроков: адрес подключения и коллекция модов — на странице": ["Since December 1, 2026 the server is open to players: the connection address and the mod collection are on the", "З 1 грудня 2026 року сервер відкрито для гравців: адреса підключення та колекція модів — на сторінці"],
+  "статуса сервера": ["server status page", "статусу сервера"],
+  ". Живая жизнь подразделения — в нашем Discord: новости, объявления, поддержка игроков и голосовые каналы для совместных вылазок. Разработка набора 7th ID открыта в репозитории проекта: там живут код, аудиты и планы подразделения.": [". The unit's living community is in our Discord: news, announcements, player support and voice channels for joint sorties. Development of the 7th ID suite is open in the project repository: the code, audits and the unit's plans live there.", ". Живе життя підрозділу — у нашому Discord: новини, оголошення, підтримка гравців і голосові канали для спільних вилазок. Розробка набору 7th ID відкрита в репозиторії проєкту: там живуть код, аудити та плани підрозділу."],
+  "Репозиторий на GitHub": ["Repository on GitHub", "Репозиторій на GitHub"],
+  "Познакомиться с командой": ["Meet the team", "Познайомитися з командою"],
+  // --- Подвал ---
+  "© 2026 7th ID Vikings. Fan-проект, не аффилирован с Bohemia Interactive.": ["© 2026 7th ID Vikings. A fan project, not affiliated with Bohemia Interactive.", "© 2026 7th ID Vikings. Фан-проєкт, не афілійований з Bohemia Interactive."],
+  "· Разработка:": ["· Development:", "· Розробка:"]
+  };
+
+  var DICT2 = {
+  // --- Новости ---
+  "Новости подразделения": ["Unit news", "Новини підрозділу"],
+  "Сводки штаба: что развёрнуто, что проверено, что едет дальше.": ["HQ briefings: what has been deployed, what has been verified, and what is coming next.", "Зведення штабу: що розгорнуто, що перевірено, що їде далі."],
+  "Четыре мода вернулись на сервер": ["Four mods are back on the server", "Чотири моди повернулися на сервер"],
+  "Рецепты новых крафтовых модов — в новом разделе": ["Recipes of the new crafting mods are in the new", "Рецепти нових крафтових модів — у новому розділі"],
+  "«Гайды»": ["“Guides”", "«Гайди»"],
+  "Сервер открыт: 7th ID Vikings PVE/PVP — публичный запуск и официальный трейлер": ["Server is open: 7th ID Vikings PVE/PVP — public launch and the official trailer", "Сервер відкрито: 7th ID Vikings PVE/PVP — публічний запуск і офіційний трейлер"],
+  "Сервер вышел в публичную эксплуатацию на арендованном узле ZentexNode (Монреаль, Канада). Адрес подключения —": ["The server entered public operation on a rented ZentexNode node (Montreal, Canada). Connection address —", "Сервер вийшов у публічну експлуатацію на орендованому вузлі ZentexNode (Монреаль, Канада). Адреса підключення —"],
+  ", имя сервера — «7th ID Vikings PVE/PVP», вместимость — 60 игроков. На узле развёрнут релизный состав RC1 набора 7th ID (медицина 0.10.110 и остальные модули финальной сборки) и фракции SevenID Factions: стороны WEST / EAST / INDEP, захват территорий и PvP-зоны на военных базах. Полный состав — 50 модов — собран в официальной коллекции Steam": [", server name — “7th ID Vikings PVE/PVP”, capacity — 60 players. The node runs the RC1 release lineup of the 7th ID suite (Medical 0.10.110 and the other modules of the final build) and the SevenID Factions: sides WEST / EAST / INDEP, territory capture and PvP zones at military bases. The full lineup — 50 mods — is gathered in the official Steam collection", ", ім'я сервера — «7th ID Vikings PVE/PVP», місткість — 60 гравців. На вузлі розгорнуто релізний склад RC1 набору 7th ID (медицина 0.10.110 та інші модулі фінальної збірки) і фракції SevenID Factions: сторони WEST / EAST / INDEP, захоплення територій і PvP-зони на військових базах. Повний склад — 50 модів — зібрано в офіційній колекції Steam"],
+  ": подписка на коллекцию подтягивает всё необходимое для захода, а наши моды опубликованы в Workshop отдельно —": [": subscribing to the collection pulls in everything you need to join, and our mods are published in the Workshop separately —", ": підписка на колекцію підтягує все необхідне для заходу, а наші моди опубліковано у Workshop окремо —"],
+  "и": ["and", "і"],
+  ". Ежедневные рестарт и резервное копирование — в 09:00 UTC. И главное к открытию: официальный трейлер сервера утверждён владельцем и опубликован — смотрите его на": [". Daily restart and backup — at 09:00 UTC. And the main thing for the launch: the server's official trailer has been approved by the owner and published — watch it on the", ". Щоденні рестарт і резервне копіювання — о 09:00 UTC. І головне до відкриття: офіційний трейлер сервера затверджено власником і опубліковано — дивіться його на"],
+  "сайта. Три минуты Черноруссии: поля, деревни и леса, бойцы с шевронами подразделения, бой за Черногорск, рейдеры и аирдропы. Survival is not enough. Become a legend. До встречи в Черноруссии!": ["of the site. Three minutes of Chernarus: fields, villages and forests, fighters wearing unit patches, the battle for Chernogorsk, raiders and airdrops. Survival is not enough. Become a legend. See you in Chernarus!", "сайту. Три хвилини Чорнорусії: поля, села й ліси, бійці з шевронами підрозділу, бій за Чорногірськ, рейдери та аірдропи. Survival is not enough. Become a legend. До зустрічі в Чорнорусії!"],
+  "Боевой деплой полного состава 7th ID": ["Live deployment of the full 7th ID suite", "Бойовий деплой повного складу 7th ID"],
+  "По решению владельца весь проверенный на стенде состав развёрнут на основном сервере: 23 PBO собственных модулей подразделения (медицина 0.10.52, подавление, попадания, слух ботов, дрон v7.18, шевроны и остальные) в общем составе из 46 модов. Перед деплоем состав прошёл холодные старты стенда без ошибок кода и игровые проверки владельца.": ["By the owner's decision, the entire bench-verified lineup has been deployed to the main server: 23 PBOs of the unit's own modules (Medical 0.10.52, suppression, hits, bot hearing, drone v7.18, patches and the rest) within a total lineup of 46 mods. Before deployment the lineup passed cold bench starts with no code errors and the owner's in-game checks.", "За рішенням власника весь перевірений на стенді склад розгорнуто на основному сервері: 23 PBO власних модулів підрозділу (медицина 0.10.52, придушення, влучання, слух ботів, дрон v7.18, шеврони та інші) у загальному складі з 46 модів. Перед деплоєм склад пройшов холодні старти стенда без помилок коду й ігрові перевірки власника."],
+  "Harley-Davidson Fat Boy — на сервере": ["Harley-Davidson Fat Boy — on the server", "Harley-Davidson Fat Boy — на сервері"],
+  "Мотоцикл MBM Harley-Davidson Fat Boy добавлен в состав сервера. Собственный модуль Bike3PP закрыл вид от третьего лица на мотоцикле — владелец подтвердил поездку вживую: «Харлей работает».": ["The MBM Harley-Davidson Fat Boy motorcycle has been added to the server lineup. Our own Bike3PP module delivered the third-person view on the bike — the owner confirmed the ride in person: “The Harley works”.", "Мотоцикл MBM Harley-Davidson Fat Boy додано до складу сервера. Власний модуль Bike3PP закрив вигляд від третьої особи на мотоциклі — власник підтвердив поїздку наживо: «Харлей працює»."],
+  "Шевроны v0.3.1 и комплект из 24 дизайнов — в игре": ["Patches v0.3.1 and the set of 24 designs — in game", "Шеврони v0.3.1 і комплект із 24 дизайнів — у грі"],
+  "Шевроны подразделения переделаны по фотометрии реальной модели нашивки: эмблема вписана в полотно, края и центрирование проверены. Владелец подтвердил оба комплекта непосредственно на персонаже.": ["The unit patches were reworked using photometry of the real patch model: the emblem is fitted into the cloth, edges and centring verified. The owner confirmed both sets directly on the character.", "Шеврони підрозділу перероблено за фотометрією реальної моделі нашивки: емблему вписано в полотно, краї та центрування перевірено. Власник підтвердив обидва комплекти безпосередньо на персонажі."],
+  "Лут: военная форма — только модовая": ["Loot: military uniforms — modded only", "Лут: військова форма — лише модова"],
+  "По решению владельца ванильная военная одежда убрана из спавна лута; военная форма на сервере — только модовая (MMG). Гражданская одежда, полицейский комплект и снаряжение заражённых зон остались как были.": ["By the owner's decision, vanilla military clothing was removed from loot spawns; military uniforms on the server are modded only (MMG). Civilian clothing, the police set and contaminated-zone gear stayed as they were.", "За рішенням власника ванільний військовий одяг прибрано зі спавну луту; військова форма на сервері — лише модова (MMG). Цивільний одяг, поліцейський комплект і спорядження заражених зон лишилися як були."],
+  "Мутант SMCS и медицина AMS/AMI одобрены": ["SMCS mutant and AMS/AMI medicine approved", "Мутант SMCS і медицина AMS/AMI схвалені"],
+  "Скин мутанта SMCS_Mutant прошёл игровую проверку владельца, его запас здоровья снижен по его же решению — мутант силён, но честен. Медицинская пара AdditionalMedicSupplies и Advanced Medicines and Items закрывает пробелы ростера SevenID Medical — владелец осмотрел витрину в игре и подтвердил: «По медицине подтверждаю, есть, закрываем вопрос».": ["The SMCS_Mutant skin passed the owner's in-game check, and its health pool was lowered by his decision — the mutant is strong but fair. The medical pair AdditionalMedicSupplies and Advanced Medicines and Items closes the gaps in the SevenID Medical roster — the owner inspected the showcase in game and confirmed: “Medicine confirmed, it's there, closing the question.”", "Скін мутанта SMCS_Mutant пройшов ігрову перевірку власника, його запас здоров'я знижено за його ж рішенням — мутант сильний, але чесний. Медична пара AdditionalMedicSupplies і Advanced Medicines and Items закриває прогалини ростера SevenID Medical — власник оглянув вітрину в грі й підтвердив: «По медицині підтверджую, є, закриваємо питання»."],
+  // --- Гайды: медицина ---
+  "Гайды": ["Guides", "Гайди"],
+  "Практические руководства по системам сервера: медицина и крафт. Гайды пишут игроки и команда подразделения.": ["Practical guides to the server's systems: medicine and crafting. The guides are written by players and the unit team.", "Практичні посібники із систем сервера: медицина та крафт. Гайди пишуть гравці й команда підрозділу."],
+  "Гайд по медицине": ["Medical guide", "Гайд з медицини"],
+  "Автор — SpiritOfNet. Как работает медицинская система сервера: раны, кровотечения, жгуты, переливания и помощь раненым.": ["Author — SpiritOfNet. How the server's medical system works: wounds, bleeding, tourniquets, transfusions and helping the wounded.", "Автор — SpiritOfNet. Як працює медична система сервера: рани, кровотечі, джгути, переливання та допомога пораненим."],
+  "📋 Гайд по медицине — от @SpiritOfNet": ["📋 Medical guide — by @SpiritOfNet", "📋 Гайд з медицини — від @SpiritOfNet"],
+  "7th ID MEDICAL — КРАТКИЙ ГАЙД": ["7th ID MEDICAL — A SHORT GUIDE", "7th ID MEDICAL — КОРОТКИЙ ГАЙД"],
+  "Ctrl+H — открыть медменю. Чтобы осмотреть другого игрока, подойди и наведи на него прицел. В меню выбери нужную часть тела. При лечении другого игрока бинты, жгуты, уколы и капельницы сначала берутся у пациента, затем у медика.": ["Ctrl+H — open the medical menu. To examine another player, walk up and aim at them. In the menu, select the body part you need. When treating another player, bandages, tourniquets, injections and IVs are taken from the patient first, then from the medic.", "Ctrl+H — відкрити медменю. Щоб оглянути іншого гравця, підійди й наведи на нього приціл. У меню обери потрібну частину тіла. Під час лікування іншого гравця бинти, джгути, уколи та крапельниці спочатку беруться у пацієнта, потім у медика."],
+  "КАКУЮ ПОВЯЗКУ ВЫБРАТЬ": ["WHICH DRESSING TO CHOOSE", "ЯКУ ПОВ'ЯЗКУ ОБРАТИ"],
+  "Обычный бинт — порезы и лёгкие раны. Если бинта нет, подойдёт тряпка.": ["Regular bandage — cuts and light wounds. If there is no bandage, a rag will do.", "Звичайний бинт — порізи та легкі рани. Якщо бинта немає, підійде ганчірка."],
+  "Packing bandage — глубокие пулевые и рваные раны.": ["Packing bandage — deep bullet and lacerated wounds.", "Packing bandage — глибокі кульові та рвані рани."],
+  "Elastic bandage — когда нужно быстро остановить кровь. Рана под ней чаще открывается снова.": ["Elastic bandage — when you need to stop the blood fast. The wound under it reopens more often.", "Elastic bandage — коли треба швидко зупинити кров. Рана під нею частіше відкривається знову."],
+  "QuikClot dressing — для неглубоких ран. Накладывается дольше, зато держится лучше.": ["QuikClot dressing — for shallow wounds. Takes longer to apply, but holds better.", "QuikClot dressing — для неглибоких ран. Накладається довше, зате тримається краще."],
+  "Тяжёлой ране может понадобиться несколько перевязок. Жгут ставится только на руку или ногу. Сначала перевяжи раны, потом сними жгут. Уколы и капельницы в конечность под жгутом начинают действовать после его снятия.": ["A severe wound may need several dressings. A tourniquet goes only on an arm or a leg. Bandage the wounds first, then remove the tourniquet. Injections and IVs into a limb under a tourniquet start working after it is removed.", "Тяжкій рані може знадобитися кілька перев'язок. Джгут ставиться лише на руку або ногу. Спочатку перев'яжи рани, потім зніми джгут. Уколи та крапельниці в кінцівку під джгутом починають діяти після його зняття."],
+  "ЧЕМ ЛЕЧИТЬ": ["HOW TO TREAT", "ЧИМ ЛІКУВАТИ"],
+  "Боль — обезболивающая таблетка, если пациент в сознании. При сильной боли — морфин. Он снижает пульс, поэтому проверь пульс перед уколом.": ["Pain — a painkiller tablet if the patient is conscious. For severe pain — morphine. It lowers the pulse, so check the pulse before injecting.", "Біль — знеболювальна таблетка, якщо пацієнт при свідомості. При сильному болю — морфін. Він знижує пульс, тому перевір пульс перед уколом."],
+  "Перелом ноги — наложи шину и дай перелому время зажить.": ["Leg fracture — apply a splint and give the fracture time to heal.", "Перелом ноги — наклади шину й дай перелому час зажити."],
+  "Ушиб или сотрясение — проходят со временем. От боли поможет обезболивающее.": ["Bruise or concussion — they pass with time. A painkiller helps with the pain.", "Забій або струс — минають із часом. Від болю допоможе знеболювальне."],
+  "Большая кровопотеря — сперва останови кровь. Физраствор помогает стабилизировать давление. Переливание восполняет кровь. Перед ним проверь совместимость.": ["Major blood loss — stop the bleeding first. Saline helps stabilise blood pressure. A transfusion restores blood. Check compatibility before it.", "Велика крововтрата — спершу зупини кров. Фізрозчин допомагає стабілізувати тиск. Переливання поповнює кров. Перед ним перевір сумісність."],
+  "Пациент без сознания — проверь пульс. Если пульса нет, выбери грудь и начни СЛР. Эпинефрин повышает пульс. Продолжай останавливать кровотечение.": ["Unconscious patient — check the pulse. If there is no pulse, select the chest and start CPR. Epinephrine raises the pulse. Keep stopping the bleeding.", "Пацієнт без свідомості — перевір пульс. Якщо пульсу немає, обери груди й почни СЛР. Епінефрин підвищує пульс. Продовжуй зупиняти кровотечу."],
+  "Рана открывается снова — перевяжи её, затем выбери Stitch Wound с хирургическим набором. Шов удержит рану закрытой. Для полного лечения выбери Surgery (Full). Пациент должен быть в сознании, все раны перевязаны, уровень крови — не ниже 80%.": ["Wound reopens — re-bandage it, then choose Stitch Wound with a surgical kit. The stitch will keep the wound closed. For full treatment choose Surgery (Full). The patient must be conscious, all wounds bandaged, blood level — at least 80%.", "Рана відкривається знову — перев'яжи її, потім обери Stitch Wound із хірургічним набором. Шов утримає рану закритою. Для повного лікування обери Surgery (Full). Пацієнт має бути при свідомості, усі рани перев'язані, рівень крові — не нижче 80%."],
+  // --- Гайды: крафт, общие ---
+  "Рецепты крафта": ["Crafting recipes", "Рецепти крафту"],
+  "Полные списки рецептов крафтовых модов сервера — ниже приведены все рецепты каждого мода. Крафт везде — совмещением предметов в инвентаре: перетащите один предмет на другой.": ["Full recipe lists of the server's crafting mods — every recipe of each mod is listed below. Crafting everywhere works by combining items in the inventory: drag one item onto another.", "Повні списки рецептів крафтових модів сервера — нижче наведено всі рецепти кожного мода. Крафт усюди — поєднанням предметів в інвентарі: перетягніть один предмет на інший."],
+  "Предмет": ["Item", "Предмет"],
+  "Ингредиенты": ["Ingredients", "Інгредієнти"],
+  "Этап": ["Stage", "Етап"],
+  "Материалы": ["Materials", "Матеріали"],
+  "Мебель — BoomLay's Things": ["Furniture — BoomLay's Things", "Меблі — BoomLay's Things"],
+  "Сначала крафтится поддон (Pallet): доски + гвозди. Дальше из поддона собираются наборы мебели (Kit), которые разворачиваются в готовые предметы.": ["First you craft a pallet (Pallet): planks + nails. Then furniture kits (Kit) are assembled from the pallet and deployed into finished items.", "Спочатку крафтиться піддон (Pallet): дошки + цвяхи. Далі з піддона збираються набори меблів (Kit), які розгортаються в готові предмети."],
+  "Набор «Ящик из поддона» (Pallet Box Kit)": ["“Pallet Box” kit (Pallet Box Kit)", "Набір «Ящик з піддона» (Pallet Box Kit)"],
+  "Набор «Кровать из поддона» (Pallet Bed Kit)": ["“Pallet Bed” kit (Pallet Bed Kit)", "Набір «Ліжко з піддона» (Pallet Bed Kit)"],
+  "Набор «Шкаф из поддона» (Pallet Cabinet Kit)": ["“Pallet Cabinet” kit (Pallet Cabinet Kit)", "Набір «Шафа з піддона» (Pallet Cabinet Kit)"],
+  "Набор «Стол из поддона» (Pallet Table Kit)": ["“Pallet Table” kit (Pallet Table Kit)", "Набір «Стіл з піддона» (Pallet Table Kit)"],
+  "Набор «Диван» (Sofa Kit)": ["“Sofa” kit (Sofa Kit)", "Набір «Диван» (Sofa Kit)"],
+  "Набор «Сборник воды» (Rain Collector Kit)": ["“Rain Collector” kit (Rain Collector Kit)", "Набір «Збірник води» (Rain Collector Kit)"],
+  "Набор «Особый предмет» (Special Item Kit)": ["“Special Item” kit (Special Item Kit)", "Набір «Особливий предмет» (Special Item Kit)"],
+  "Набор «Печка-бочка» (Stove Barrel Kit)": ["“Barrel Stove” kit (Stove Barrel Kit)", "Набір «Пічка-бочка» (Stove Barrel Kit)"],
+  "Старый ящик (Old Crate)": ["Old crate (Old Crate)", "Старий ящик (Old Crate)"],
+  "Каркас поддона (Pallet Frame)": ["Pallet frame (Pallet Frame)", "Каркас піддона (Pallet Frame)"],
+  "4 доски + 1 поддон": ["4 planks + 1 pallet", "4 дошки + 1 піддон"],
+  "5 досок + 1 поддон": ["5 planks + 1 pallet", "5 дощок + 1 піддон"],
+  "4 металлических листа + 1 поддон": ["4 metal sheets + 1 pallet", "4 металеві листи + 1 піддон"],
+  "ножовка + бочка": ["hacksaw + barrel", "ножівка + бочка"],
+  "10 досок + 24 гвоздя": ["10 planks + 24 nails", "10 дощок + 24 цвяхи"],
+  "4 доски + 24 гвоздя": ["4 planks + 24 nails", "4 дошки + 24 цвяхи"],
+  "Холодильник, лампы, ковры, картины и растения рецептов не имеют — только лут и трейдер.": ["The fridge, lamps, carpets, paintings and plants have no recipes — loot and traders only.", "Холодильник, лампи, килими, картини та рослини рецептів не мають — лише лут і трейдер."]
+  };
+
+  var DICT3 = {
+  // --- Гайды: BoomLay's Craftables ---
+  "Свеча ×2": ["Candle ×2", "Свічка ×2"],
+  "моток пряжи + воск": ["ball of yarn + wax", "моток пряжі + віск"],
+  "Спальный мешок (набор)": ["Sleeping bag (kit)", "Спальний мішок (набір)"],
+  "швейный набор (любой) + ткань": ["sewing kit (any) + fabric", "швейний набір (будь-який) + тканина"],
+  "Самодельный топор": ["Improvised axe", "Саморобна сокира"],
+  "длинная рукоять + верёвка": ["long handle + rope", "довга рукоять + мотузка"],
+  "Самодельный молоток": ["Improvised hammer", "Саморобний молоток"],
+  "короткая рукоять + верёвка": ["short handle + rope", "коротка рукоять + мотузка"],
+  "Самодельный топорик": ["Improvised hatchet", "Саморобний топірець"],
+  "Самодельный нож": ["Improvised knife", "Саморобний ніж"],
+  "палка + детали консервной банки": ["stick + tin can parts", "палиця + деталі консервної банки"],
+  "Самодельная лопата": ["Improvised shovel", "Саморобна лопата"],
+  "Самодельная кувалда": ["Improvised sledgehammer", "Саморобна кувалда"],
+  "Самодельная пила": ["Improvised saw", "Саморобна пила"],
+  "Швейный набор самодельный": ["Improvised sewing kit", "Швейний набір саморобний"],
+  "пряжа + крючок (металл или кость)": ["yarn + hook (metal or bone)", "пряжа + гачок (метал або кістка)"],
+  "Кожаный швейный набор самодельный": ["Improvised leather sewing kit", "Шкіряний швейний набір саморобний"],
+  "пряжа + заточенная отвёртка": ["yarn + sharpened screwdriver", "пряжа + заточена викрутка"],
+  "Скотч самодельный": ["Improvised duct tape", "Скотч саморобний"],
+  "пряжа + древесная смола (или эпоксидная шпатлёвка)": ["yarn + wood resin (or epoxy putty)", "пряжа + деревна смола (або епоксидна шпаклівка)"],
+  "Точильный камень самодельный": ["Improvised whetstone", "Точильний камінь саморобний"],
+  "каменный нож + каменный нож": ["stone knife + stone knife", "кам'яний ніж + кам'яний ніж"],
+  "Моток пряжи ×2": ["Ball of yarn ×2", "Моток пряжі ×2"],
+  "верёвка + нож (любой режущий инструмент)": ["rope + knife (any cutting tool)", "мотузка + ніж (будь-який ріжучий інструмент)"],
+  "Воск": ["Wax", "Віск"],
+  "сало (Lard) + нож": ["lard (Lard) + knife", "сало (Lard) + ніж"],
+  "Древесная смола": ["Wood resin", "Деревна смола"],
+  "кора дуба или берёзы + нож": ["oak or birch bark + knife", "кора дуба або берези + ніж"],
+  "Детали консервной банки": ["Tin can parts", "Деталі консервної банки"],
+  "пустая банка + плоскогубцы (или нож)": ["empty can + pliers (or knife)", "порожня банка + плоскогубці (або ніж)"],
+  "Банка-фляга": ["Can flask", "Банка-фляга"],
+  "пустая банка + детали банки": ["empty can + can parts", "порожня банка + деталі банки"],
+  "Банка-лампа ×2": ["Can lamp ×2", "Банка-лампа ×2"],
+  "Заточенная отвёртка": ["Sharpened screwdriver", "Заточена викрутка"],
+  "отвёртка + точильный камень (любой)": ["screwdriver + whetstone (any)", "викрутка + точильний камінь (будь-який)"],
+  "Длинная рукоять": ["Long handle", "Довга рукоять"],
+  "длинная палка + нож": ["long stick + knife", "довга палиця + ніж"],
+  "Короткая рукоять": ["Short handle", "Коротка рукоять"],
+  "палка + плоскогубцы (или нож)": ["stick + pliers (or knife)", "палиця + плоскогубці (або ніж)"],
+  "Колючая проволока": ["Barbed wire", "Колючий дріт"],
+  "металлическая проволока + гвоздь": ["metal wire + nail", "металевий дріт + цвях"],
+  "Бумажная этикетка": ["Paper label", "Паперова етикетка"],
+  "бумага + ручка (любой цвет)": ["paper + pen (any colour)", "папір + ручка (будь-який колір)"],
+  "Разборка: колючая проволока → проволока": ["Disassembly: barbed wire → wire", "Розбирання: колючий дріт → дріт"],
+  "колючая проволока + плоскогубцы": ["barbed wire + pliers", "колючий дріт + плоскогубці"],
+  "Разборка: проволока → гвозди": ["Disassembly: wire → nails", "Розбирання: дріт → цвяхи"],
+  "металлическая проволока + плоскогубцы": ["metal wire + pliers", "металевий дріт + плоскогубці"],
+  // --- Гайды: TWK Craftables ---
+  "Гвозди": ["Nails", "Цвяхи"],
+  "плоскогубцы + колючая проволока": ["pliers + barbed wire", "плоскогубці + колючий дріт"],
+  "Точильный камень": ["Whetstone", "Точильний камінь"],
+  "малый камень + малый камень": ["small stone + small stone", "малий камінь + малий камінь"],
+  "Самодельный топорик TWK": ["TWK improvised hatchet", "Саморобний топірець TWK"],
+  "метла + металлический лист": ["broom + metal sheet", "мітла + металевий лист"],
+  "Глушитель из трубы": ["Pipe suppressor", "Глушник із труби"],
+  "ножовка + труба": ["hacksaw + pipe", "ножівка + труба"],
+  "Зажигалка 9V": ["9V lighter", "Запальничка 9V"],
+  "скрепка + батарейка 9V": ["paper clip + 9V battery", "скріпка + батарейка 9V"],
+  "Гриль-бочка (основа)": ["Barrel grill (base)", "Гриль-бочка (основа)"],
+  "Гриль-бочка (подставка)": ["Barrel grill (stand)", "Гриль-бочка (підставка)"],
+  "молоток + металлический лист": ["hammer + metal sheet", "молоток + металевий лист"],
+  "Гриль-бочка (целиком)": ["Barrel grill (complete)", "Гриль-бочка (цілком)"],
+  "основа + подставка": ["base + stand", "основа + підставка"],
+  "Бита с лезвием": ["Bladed bat", "Бита з лезом"],
+  "бейсбольная бита + металлический лист": ["baseball bat + metal sheet", "бейсбольна бита + металевий лист"],
+  "Рюкзак-гитара": ["Guitar backpack", "Рюкзак-гітара"],
+  "дубленая кожа + гитара": ["tanned leather + guitar", "дублена шкіра + гітара"],
+  "Набор «Фонарь из тыквы»": ["“Pumpkin Lantern” kit", "Набір «Ліхтар із гарбуза»"],
+  "тыква + нож (любой режущий инструмент)": ["pumpkin + knife (any cutting tool)", "гарбуз + ніж (будь-який ріжучий інструмент)"],
+  "Вяленое мясо (Jerky)": ["Dried meat (Jerky)", "В'ялене м'ясо (Jerky)"],
+  "сырое мясо (любое) + нож": ["raw meat (any) + knife", "сире м'ясо (будь-яке) + ніж"],
+  "Набор «Пугало»": ["“Scarecrow” kit", "Набір «Опудало»"],
+  "тыква + метла": ["pumpkin + broom", "гарбуз + мітла"],
+  "Граната из банки — корпус": ["Can grenade — body", "Граната з банки — корпус"],
+  "гвоздь + банка газировки (любая)": ["nail + soda can (any)", "цвях + банка газованої води (будь-яка)"],
+  "Граната из банки": ["Can grenade", "Граната з банки"],
+  "штифт гранаты + корпус": ["grenade pin + body", "штифт гранати + корпус"],
+  // --- Гайды: BS Base Building ---
+  "Строится не крафтом, а по чертежу BSBB_Blueprint: меню строительства, голограмма, затем каркас. Чертёж можно найти в редком луте или купить у трейдера инструментов.": ["It is not crafted but built from the BSBB_Blueprint: build menu, hologram, then the frame. The blueprint can be found in rare loot or bought from the tools trader.", "Будується не крафтом, а за кресленням BSBB_Blueprint: меню будівництва, голограма, потім каркас. Креслення можна знайти в рідкісному луті або купити у трейдера інструментів."],
+  "Каркас": ["Frame", "Каркас"],
+  "доски ×3 + гвозди ×6": ["planks ×3 + nails ×6", "дошки ×3 + цвяхи ×6"],
+  "Усиление T1": ["Reinforcement T1", "Посилення T1"],
+  "брёвна ×4 + доски ×7 + гвозди ×26": ["logs ×4 + planks ×7 + nails ×26", "колоди ×4 + дошки ×7 + цвяхи ×26"],
+  // --- Статус сервера ---
+  "Честный статичный снимок — по состоянию на 1 декабря 2026 года: сервер открыт на арендованном узле ZentexNode (Монреаль), релизный состав RC1.": ["An honest static snapshot — as of December 1, 2026: the server is open on a rented ZentexNode node (Montreal), release lineup RC1.", "Чесний статичний знімок — станом на 1 грудня 2026 року: сервер відкрито на орендованому вузлі ZentexNode (Монреаль), релізний склад RC1."],
+  "Состояние": ["Status", "Стан"],
+  "Работает": ["Online", "Працює"],
+  "Название": ["Name", "Назва"],
+  "Режим": ["Mode", "Режим"],
+  "Игра": ["Game", "Гра"],
+  "Карта": ["Map", "Карта"],
+  "Черноруссия (Chernarus)": ["Chernarus", "Чорнорусія (Chernarus)"],
+  "Состав": ["Lineup", "Склад"],
+  "51 мод, включая собственные модули 7th ID (релиз RC1)": ["51 mods, including 7th ID's own modules (release RC1)", "51 мод, включно з власними модулями 7th ID (реліз RC1)"],
+  "Подключение": ["Connect", "Підключення"],
+  "montrealca.zentexnode.com:25049 · моды —": ["montrealca.zentexnode.com:25049 · mods —", "montrealca.zentexnode.com:25049 · моди —"],
+  "официальная коллекция Steam": ["official Steam collection", "офіційна колекція Steam"],
+  "(51 позиция)": ["(51 items)", "(51 позиція)"],
+  "Обновлено": ["Updated", "Оновлено"],
+  "1 декабря 2026, 16:18 (AST)": ["December 1, 2026, 16:18 (AST)", "1 грудня 2026, 16:18 (AST)"],
+  "Снимок от 01.12.2026: сервер открыт, узел ZentexNode (Монреаль), состав RC1.": ["Snapshot of 01.12.2026: the server is open, ZentexNode node (Montreal), lineup RC1.", "Знімок від 01.12.2026: сервер відкрито, вузол ZentexNode (Монреаль), склад RC1."],
+  "Эта страница — снимок на дату выше, а не живой мониторинг: она обновляется вручную при изменениях состава. Живой read-only статус (состояние процесса, логи RPT и script.log, список игроков) — следующий этап программы SevenID V3: Control Center уже умеет безопасно смотреть состояние сервера, веб-витрина к нему подключается отдельно и без права выполнять команды.": ["This page is a snapshot as of the date above, not live monitoring: it is updated manually when the lineup changes. Live read-only status (process state, RPT and script.log logs, player list) is the next stage of the SevenID V3 programme: Control Center can already safely view the server state; the web showcase connects to it separately, with no right to execute commands.", "Ця сторінка — знімок на дату вище, а не живий моніторинг: вона оновлюється вручну при змінах складу. Живий read-only статус (стан процесу, логи RPT і script.log, список гравців) — наступний етап програми SevenID V3: Control Center уже вміє безпечно дивитися стан сервера, веб-вітрина до нього підключається окремо й без права виконувати команди."]
+  };
+
+  var DICT4 = {
+  // --- Модули ---
+  "Модули 7th ID": ["7th ID Modules", "Модулі 7th ID"],
+  "Собственный набор подразделения. Здесь перечислено только то, что реально работает на сервере и подтверждено игровыми тестами, — без обещаний «скоро будет».": ["The unit's own suite. Listed here is only what actually works on the server and is confirmed by in-game tests — no “coming soon” promises.", "Власний набір підрозділу. Тут перелічено лише те, що реально працює на сервері й підтверджено ігровими тестами, — без обіцянок «скоро буде»."],
+  "Медицина": ["Medicine", "Медицина"],
+  "Бой": ["Combat", "Бій"],
+  "Скрытность": ["Stealth", "Скритність"],
+  "Разведка": ["Recon", "Розвідка"],
+  "События": ["Events", "Події"],
+  "Снаряжение": ["Gear", "Спорядження"],
+  "Интерфейс": ["Interface", "Інтерфейс"],
+  "Транспорт": ["Vehicles", "Транспорт"],
+  "Форма": ["Uniform", "Форма"],
+  "Медицина · визуалы": ["Medicine · visuals", "Медицина · візуали"],
+  "События · мутант": ["Events · mutant", "Події · мутант"],
+  "Платформа": ["Platform", "Платформа"],
+  "Расширенная медицинская система: лечение ран и кровотечений, переливания с учётом доз, восстановление состояния после переподключения. Раненых ботов eAI можно лечить через медицинское меню — медик нужен и машинам войны.": ["An expanded medical system: treating wounds and bleeding, dose-aware transfusions, state recovery after reconnecting. Wounded eAI bots can be treated through the medical menu — even machines of war need a medic.", "Розширена медична система: лікування ран і кровотеч, переливання з урахуванням доз, відновлення стану після перепідключення. Поранених ботів eAI можна лікувати через медичне меню — медик потрібен і машинам війни."],
+  "Подавление огнём: близкий обстрел давит на персонажа — виньетка, дрожь, потеря точности. Проверка линии видимости учитывает стены и собственное оружие стрелка. После прекращения огня эффект спадает примерно за 15 секунд.": ["Suppression fire: close fire presses on the character — vignette, tremor, loss of accuracy. The line-of-sight check accounts for walls and the shooter's own weapon. After the fire stops, the effect fades in about 15 seconds.", "Придушення вогнем: близький обстріл тисне на персонажа — віньєтка, тремтіння, втрата точності. Перевірка лінії видимості враховує стіни та власну зброю стрільця. Після припинення вогню ефект спадає приблизно за 15 секунд."],
+  "Регистрация попаданий по зонам тела с учётом коэффициентов брони: реестр на 115 классов брони и 12 типов пуль. Стопы засчитываются как нога — честно и без сюрпризов.": ["Hit registration by body zone with armour coefficients: a registry of 115 armour classes and 12 bullet types. Feet count as leg — fair and without surprises.", "Реєстрація влучань по зонах тіла з урахуванням коефіцієнтів броні: реєстр на 115 класів броні та 12 типів куль. Стопи зараховуються як нога — чесно й без сюрпризів."],
+  "Слух ботов eAI учитывает глушители по-настоящему: интегральные стволы (VSS, AS VAL) и модовые глушители без шумовой характеристики в конфиге реально снижают слышимость выстрела. Бот, который вас увидел, глушителем не обмануть.": ["eAI bot hearing accounts for suppressors for real: integral barrels (VSS, AS VAL) and modded suppressors without a noise value in their config genuinely reduce how far a shot is heard. A bot that has seen you cannot be fooled by a suppressor.", "Слух ботів eAI враховує глушники по-справжньому: інтегральні стволи (VSS, AS VAL) і модові глушники без шумової характеристики в конфігу реально знижують чутність пострілу. Бота, який вас побачив, глушником не обдурити."],
+  "FPV-дрон-разведчик: только разведка, без вооружения. Дальность связи 500 метров с мягкой стеной на границе, потолок 50 метров, HUD работает до 450 метров, время полёта — 10 минут.": ["An FPV scout drone: reconnaissance only, no weapons. Link range 500 metres with a soft wall at the edge, ceiling 50 metres, HUD works up to 450 metres, flight time — 10 minutes.", "FPV-дрон-розвідник: лише розвідка, без озброєння. Дальність зв'язку 500 метрів із м'якою стіною на межі, стеля 50 метрів, HUD працює до 450 метрів, час польоту — 10 хвилин."],
+  "Орды и конвои с метками на карте (первая миссия — через 5 минут после старта, далее каждые 25 минут) и мутант SMCS в заражённых зонах: силён, но по решению владельца — в меру.": ["Hordes and convoys marked on the map (first mission — 5 minutes after start, then every 25 minutes) and the SMCS mutant in contaminated zones: strong, but — by the owner's decision — in measure.", "Орди й конвої з позначками на карті (перша місія — через 5 хвилин після старту, далі кожні 25 хвилин) і мутант SMCS у заражених зонах: сильний, але за рішенням власника — в міру."],
+  "Правило сервера: оружие спавнится везде и всегда только с магазином — в луте, у торговцев, у ботов и в ящиках событий. Обвесы в комплект не входят: их спавн в луте поднят отдельно.": ["Server rule: weapons spawn everywhere and always with a magazine only — in loot, at traders, on bots and in event crates. Attachments are not included: their loot spawn is raised separately.", "Правило сервера: зброя спавниться всюди й завжди лише з магазином — у луті, у торговців, у ботів і в ящиках подій. Обвіси до комплекту не входять: їхній спавн у луті піднято окремо."],
+  "Меню подразделения из пяти окон: медицина, состояние и служебные функции в одном месте, без копания в ванильных интерфейсах.": ["The unit menu of five windows: medicine, state and service functions in one place, without digging through vanilla interfaces.", "Меню підрозділу з п'яти вікон: медицина, стан і службові функції в одному місці, без копання у ванільних інтерфейсах."],
+  "Вид от третьего лица на мотоциклах: штатный Vehicle3PP мотоциклы не покрывает в принципе, поэтому у подразделения свой модуль. Главный экспонат — MBM Harley-Davidson Fat Boy.": ["Third-person view on motorcycles: the stock Vehicle3PP does not cover motorcycles at all, so the unit has its own module. The main exhibit — the MBM Harley-Davidson Fat Boy.", "Вигляд від третьої особи на мотоциклах: штатний Vehicle3PP мотоцикли не покриває в принципі, тому у підрозділу свій модуль. Головний експонат — MBM Harley-Davidson Fat Boy."],
+  "Шевроны подразделения на форме: собственные дизайны v0.3.1 и комплект из 24 дизайнов, в резиновом и тканевом исполнении. Центрирование и края проверены фотометрией по реальной модели нашивки и глазами владельца на персонаже.": ["Unit patches on the uniform: our own v0.3.1 designs and a set of 24 designs, in rubber and fabric versions. Centring and edges were verified by photometry against the real patch model and by the owner's eyes on the character.", "Шеврони підрозділу на формі: власні дизайни v0.3.1 і комплект із 24 дизайнів, у гумовому та тканинному виконанні. Центрування й краї перевірено фотометрією за реальною моделлю нашивки та очима власника на персонажі."],
+  "Полный состав сервера — 46 модов: рядом с собственными модулями работают DayZ Expansion, MMG и другие сторонние моды. Их авторы перечислены на странице": ["The server's full lineup is 46 mods: alongside our own modules run DayZ Expansion, MMG and other third-party mods. Their authors are listed on the", "Повний склад сервера — 46 модів: поруч із власними модулями працюють DayZ Expansion, MMG та інші сторонні моди. Їхніх авторів перелічено на сторінці"],
+  "благодарностей": ["credits page", "подяк"],
+  // --- Правила ---
+  "Правила сервера": ["Server rules", "Правила сервера"],
+  "Короткий устав мирной Черноруссии. Сервер открыт для игроков, и правила здесь про уважение, а не про наказания.": ["A short charter of peaceful Chernarus. The server is open to players, and the rules here are about respect, not punishment.", "Короткий статут мирної Чорнорусії. Сервер відкрито для гравців, і правила тут про повагу, а не про покарання."],
+  "Сервер — PVE.": ["The server is PVE.", "Сервер — PVE."],
+  "Убийства и умышленный вред другим игрокам запрещены. Противники — заражённые, боты-рейдеры и события, а не соседи по карте.": ["Killing and deliberately harming other players is forbidden. Your enemies are the infected, raider bots and events — not your neighbours on the map.", "Вбивства та навмисна шкода іншим гравцям заборонені. Противники — заражені, боти-рейдери та події, а не сусіди по карті."],
+  "Уважение к другим игрокам.": ["Respect other players.", "Повага до інших гравців."],
+  "Без оскорблений, травли и гриферства. Спор у костра решается разговором, а не стволом.": ["No insults, harassment or griefing. A campfire argument is settled by talking, not by a barrel.", "Без образ, цькування та гриферства. Суперечка біля вогнища вирішується розмовою, а не стволом."],
+  "Чужие постройки и имущество.": ["Other players' bases and property.", "Чужі будівлі та майно."],
+  "Не разбирайте, не вскрывайте и не уносите чужое без разрешения владельца постройки — как принято в PVE-сообществе. Нашли открытую базу — это не приглашение.": ["Do not dismantle, break into or carry off other players' property without the base owner's permission — as is customary in the PVE community. Finding an open base is not an invitation.", "Не розбирайте, не розкривайте й не виносьте чуже без дозволу власника будівлі — як заведено у PVE-спільноті. Знайшли відкриту базу — це не запрошення."],
+  "Без эксплойтов.": ["No exploits.", "Без експлойтів."],
+  "Не используйте баги игры и модов ради выгоды. Нашли баг — сообщите владельцу сервера: подразделение чинит, а не пользуется.": ["Do not use game or mod bugs for gain. Found a bug — report it to the server owner: the unit fixes bugs, it doesn't abuse them.", "Не використовуйте баги гри та модів заради вигоди. Знайшли баг — повідомте власнику сервера: підрозділ лагодить, а не користується."],
+  "Честная торговля и помощь.": ["Fair trade and helping others.", "Чесна торгівля та допомога."],
+  "Торговцы и экономика общие для всех. Новичкам принято помогать, а не обирать.": ["Traders and the economy are shared by everyone. Newcomers are helped here, not robbed.", "Торговці й економіка спільні для всіх. Новачкам заведено допомагати, а не оббирати."],
+  "Спорные ситуации.": ["Disputes.", "Суперечливі ситуації."],
+  "Решает владелец сервера. Его слово — последнее, но он слушает обе стороны.": ["The server owner decides. His word is final, but he hears both sides.", "Вирішує власник сервера. Його слово — останнє, але він слухає обидві сторони."],
+  "Правила могут дополняться по мере жизни сервера; актуальная редакция — на этой странице. Вопросы по правилам — владельцу сервера через сообщество.": ["The rules may be amended as the server lives on; the current version is on this page. Questions about the rules — to the server owner via the community.", "Правила можуть доповнюватися в міру життя сервера; актуальна редакція — на цій сторінці. Питання щодо правил — власнику сервера через спільноту."],
+  // --- Команда ---
+  "Команда подразделения": ["Unit team", "Команда підрозділу"],
+  "Кто строит, кто проверяет, кто ломает на тестах — чтобы на боевом сервере не ломалось.": ["Who builds, who checks, who breaks things in tests — so nothing breaks on the live server.", "Хто будує, хто перевіряє, хто ламає на тестах — щоб на бойовому сервері не ламалося."],
+  "Основатель": ["Founder", "Засновник"],
+  "Ведущий разработчик": ["Lead developer", "Провідний розробник"],
+  "Аудитор": ["Auditor", "Аудитор"],
+  "Ревьюер кода": ["Code reviewer", "Рев'юер коду"],
+  "2D и ассеты": ["2D & assets", "2D та ассети"],
+  "Игрок и тестер": ["Player & tester", "Гравець і тестер"],
+  "Астра 🦉": ["Astra 🦉", "Астра 🦉"],
+  "Основатель и владелец сервера. Принимает решения по составу и правилам, лично проверяет в игре всё, что доезжает до боевого сервера, — его «работает» — главный гейт проекта.": ["Founder and owner of the server. Decides the lineup and the rules, personally checks in game everything that reaches the live server — his “it works” is the project's main gate.", "Засновник і власник сервера. Ухвалює рішення щодо складу та правил, особисто перевіряє в грі все, що доїжджає до бойового сервера, — його «працює» — головний гейт проєкту."],
+  "Ведущий разработчик набора 7th ID: архитектура, код, сборки, стендовые тесты и деплои. Ведёт проект и отвечает за то, чтобы обещанное совпадало с работающим.": ["Lead developer of the 7th ID suite: architecture, code, builds, bench tests and deployments. Runs the project and is responsible for promises matching what actually works.", "Провідний розробник набору 7th ID: архітектура, код, збірки, стендові тести та деплої. Веде проєкт і відповідає за те, щоб обіцяне збігалося з робочим."],
+  "Внешний аудитор проекта: проверяет планы и отчёты, координирует задания, ловит расхождения между словами и репозиторием. Ночной дозор не дремлет.": ["The project's external auditor: checks plans and reports, coordinates tasks, catches discrepancies between words and the repository. The night watch never sleeps.", "Зовнішній аудитор проєкту: перевіряє плани та звіти, координує завдання, ловить розбіжності між словами й репозиторієм. Нічна варта не дрімає."],
+  "Независимый ревьюер кода: читает каждый pull request построчно и находит то, что пропустили все остальные. В команде его зовут Реббет — с уважением и лёгкой опаской.": ["Independent code reviewer: reads every pull request line by line and finds what everyone else missed. The team calls him Rebbet — with respect and slight apprehension.", "Незалежний рев'юер коду: читає кожен pull request рядок за рядком і знаходить те, що пропустили всі інші. У команді його звуть Реббет — із повагою та легкою осторогою."],
+  "Графика и ассеты проекта: текстуры, шевроны и визуальные материалы подразделения.": ["Project graphics and assets: textures, patches and the unit's visual materials.", "Графіка й ассети проєкту: текстури, шеврони та візуальні матеріали підрозділу."],
+  "Игрок сервера и тестер: второй клиент в парных проверках и живая игра, на которой видно то, что не видно из логов.": ["Server player and tester: the second client in paired checks and live play that shows what logs cannot.", "Гравець сервера й тестер: другий клієнт у парних перевірках і жива гра, на якій видно те, чого не видно з логів."],
+  // --- Благодарности ---
+  "Сервер стоит не только на собственном коде: спасибо авторам сторонних модов, чья работа — часть нашего мира. Все права на сторонние моды принадлежат их авторам; моды используются на условиях, указанных на их страницах Workshop.": ["The server stands not only on its own code: thanks to the authors of third-party mods whose work is part of our world. All rights to third-party mods belong to their authors; the mods are used under the terms stated on their Workshop pages.", "Сервер стоїть не лише на власному коді: дякуємо авторам сторонніх модів, чия робота — частина нашого світу. Усі права на сторонні моди належать їхнім авторам; моди використовуються на умовах, зазначених на їхніх сторінках Workshop."],
+  "Автор: Kyle (Steam: SHAD0W_D0G5). Визуальная часть медицинской линейки SevenID Medical. Спасибо за разрешение и за работу, которая выглядит как настоящая.": ["Author: Kyle (Steam: SHAD0W_D0G5). The visual part of the SevenID Medical line. Thank you for the permission and for work that looks like the real thing.", "Автор: Kyle (Steam: SHAD0W_D0G5). Візуальна частина медичної лінійки SevenID Medical. Дякуємо за дозвіл і за роботу, яка виглядає як справжня."],
+  "Турникеты, перевязочные материалы и шприцы, закрывшие пробелы собственного медицинского ростера.": ["Tourniquets, dressing materials and syringes that closed the gaps in our own medical roster.", "Турнікети, перев'язувальні матеріали та шприци, що закрили прогалини власного медичного ростера."],
+  "Медицинские сумки, шприцы и перевязочные материалы — вторая половина медицинской пары AMS/AMI на нашем сервере.": ["Medical bags, syringes and dressing materials — the second half of the AMS/AMI medical pair on our server.", "Медичні сумки, шприци та перев'язувальні матеріали — друга половина медичної пари AMS/AMI на нашому сервері."],
+  "Скин мутанта для событий SevenID Events — тот самый, от которого в заражённых зонах становится не по себе.": ["The mutant skin for SevenID Events — the very one that makes contaminated zones feel uneasy.", "Скін мутанта для подій SevenID Events — той самий, від якого в заражених зонах стає не по собі."],
+  "Тот самый Fat Boy 1991 года, ради которого у подразделения появился собственный модуль третьего лица для мотоциклов.": ["That very 1991 Fat Boy, for which the unit got its own third-person module for motorcycles.", "Той самий Fat Boy 1991 року, заради якого у підрозділу з'явився власний модуль третьої особи для мотоциклів."],
+  "Фундамент сервера": ["Server foundation", "Фундамент сервера"],
+  "DayZ Expansion (миссии, рынок, ИИ-боты eAI и многое другое), MMG (снаряжение и форма), Community Framework (CF) и DabsFramework — без этих команд моддинг DayZ был бы другим. Спасибо.": ["DayZ Expansion (missions, market, eAI bots and much more), MMG (gear and uniforms), Community Framework (CF) and DabsFramework — without these teams DayZ modding would be different. Thank you.", "DayZ Expansion (місії, ринок, ШІ-боти eAI та багато іншого), MMG (спорядження й форма), Community Framework (CF) і DabsFramework — без цих команд моддинг DayZ був би іншим. Дякуємо."],
+  "Страница в Steam Workshop": ["Steam Workshop page", "Сторінка у Steam Workshop"],
+  "Если вы автор мода из состава сервера и хотите изменить формулировку благодарности или ссылку — напишите владельцу сервера через сообщество, поправим в тот же день.": ["If you are the author of a mod in the server lineup and want to change the wording of the credit or the link — write to the server owner via the community, and we will fix it the same day.", "Якщо ви автор мода зі складу сервера й хочете змінити формулювання подяки або посилання — напишіть власнику сервера через спільноту, виправимо того ж дня."]
+  };
+
+  [DICT2, DICT3, DICT4].forEach(function (d) { for (var k in d) DICT[k] = d[k]; });
+
+  var TITLES = {
+    index:  ["7th ID Vikings PVE — official DayZ server site", "7th ID Vikings PVE — офіційний сайт сервера DayZ"],
+    news:   ["News — 7th ID Vikings PVE", "Новини — 7th ID Vikings PVE"],
+    guides: ["Guides — 7th ID Vikings PVE", "Гайди — 7th ID Vikings PVE"],
+    status: ["Server status — 7th ID Vikings PVE", "Статус сервера — 7th ID Vikings PVE"],
+    modules:["7th ID Modules — 7th ID Vikings PVE", "Модулі 7th ID — 7th ID Vikings PVE"],
+    rules:  ["Server rules — 7th ID Vikings PVE", "Правила сервера — 7th ID Vikings PVE"],
+    team:   ["Team — 7th ID Vikings PVE", "Команда — 7th ID Vikings PVE"],
+    credits:["Credits and third-party mods — 7th ID Vikings PVE", "Подяки та сторонні моди — 7th ID Vikings PVE"]
+  };
+  var META_DESC = {
+    en: "7th ID Vikings PVE — a DayZ PVE server with its own 7th ID module suite: medicine, suppression, scout drones, events and unit patches.",
+    uk: "7th ID Vikings PVE — PVE-сервер DayZ із власним набором модулів 7th ID: медицина, придушення, дрони-розвідники, події та шеврони підрозділу."
+  };
+  var ALT_EMBLEM = {
+    en: "Round 7th ID Vikings patch — a bearded viking in a horned helmet and crossed axes",
+    uk: "Круглий шеврон 7th ID Vikings — бородатий вікінг у рогатому шоломі та схрещені сокири"
+  };
+  var ALT_RU = "Круглый шеврон 7th ID Vikings — бородатый викинг в рогатом шлеме и скрещённые топоры";
+
+  var lang = "ru";
+  var nodes = []; // {node, orig} — текстовые узлы с русским оригиналом
+  function norm(s) { return s.replace(/\s+/g, " ").trim(); }
+  function collect() {
+    nodes = [];
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!n.nodeValue || !norm(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+        var p = n.parentElement;
+        if (!p) return NodeFilter.FILTER_REJECT;
+        var tag = p.tagName;
+        if (tag === "SCRIPT" || tag === "STYLE") return NodeFilter.FILTER_REJECT;
+        if (p.closest("[data-lang-block]")) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var n;
+    while ((n = walker.nextNode())) nodes.push({ node: n, orig: n.nodeValue });
+  }
+  function apply() {
+    var idx = lang === "en" ? 0 : (lang === "uk" ? 1 : -1);
+    nodes.forEach(function (it) {
+      if (idx < 0) { if (it.node.nodeValue !== it.orig) it.node.nodeValue = it.orig; return; }
+      var t = DICT[norm(it.orig)];
+      if (!t) return;
+      var m = /^(\s*)[\s\S]*?(\s*)$/.exec(it.orig);
+      it.node.nodeValue = (m ? m[1] : "") + t[idx] + (m ? m[2] : "");
+    });
+    document.documentElement.setAttribute("lang", lang);
+    document.querySelectorAll(".lang-switch button").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-setlang") === lang);
+    });
+    document.querySelectorAll("img.emblem").forEach(function (img) {
+      img.setAttribute("alt", lang === "ru" ? ALT_RU : ALT_EMBLEM[lang]);
+    });
+    var burger = document.getElementById("nav-burger");
+    if (burger) burger.setAttribute("aria-label", lang === "en" ? "Menu" : (lang === "uk" ? "Меню" : "Меню"));
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) { if (!window.__metaRu) window.__metaRu = meta.getAttribute("content"); meta.setAttribute("content", lang === "ru" ? window.__metaRu : META_DESC[lang]); }
+    var visible = document.querySelector('[data-page]:not([style*="none"])') || document.querySelector("[data-page]");
+    // Текущая страница: ищем видимую по display
+    var pages = document.querySelectorAll("[data-page]");
+    for (var i = 0; i < pages.length; i++) {
+      if (pages[i].style.display !== "none") {
+        var name = pages[i].getAttribute("data-page");
+        if (lang === "ru") document.title = pages[i].getAttribute("data-title");
+        else if (TITLES[name]) document.title = TITLES[name][lang === "en" ? 0 : 1];
+        break;
+      }
+    }
+  }
+  window.__pageTitle = function (name, ruTitle) {
+    if (lang === "ru") return ruTitle;
+    return (TITLES[name] || [ruTitle, ruTitle])[lang === "en" ? 0 : 1];
+  };
+  window.__setSiteLang = function (l) {
+    if (l !== "ru" && l !== "en" && l !== "uk") return;
+    lang = l;
+    apply();
+  };
+  document.querySelectorAll(".lang-switch button").forEach(function (b) {
+    b.addEventListener("click", function () { window.__setSiteLang(b.getAttribute("data-setlang")); });
+  });
+  window.__recollectI18n = function () { collect(); apply(); };
+  collect();
+})();
+
+</script>
 </body>
 </html>
