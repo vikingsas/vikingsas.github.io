@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7th ID Vikings PVE — официальный сайт сервера DayZ</title>
+<meta name="description" content="7th ID Vikings PVE — PVE-сервер DayZ с собственным набором модулей 7th ID: медицина, подавление, дроны-разведчики, события и шевроны подразделения.">
+<link rel="icon" type="image/png" href="emblem.png">
+<style>
+/* Предпросмотр: бургер — настоящая кнопка вместо скрытого чекбокса прототипа
+   (визуально без изменений); меню на телефоне открывает класс .open. */
+.nav-burger { background: none; border: 0; font: inherit; min-width: 44px; min-height: 44px; }
+.nav-burger:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+@media (max-width: 860px) { .main-nav.open { display: block; } }
+</style>
+<style>
+/* 7th ID Vikings PVE — официальный сайт (прототип)
+   Тёмная «штабная» тема: оливково-чёрная палитра, акцент — шеврон.
+   Ноль зависимостей: системные шрифты, только CSS и inline SVG. */
+
+:root {
+  --bg: #0c0e08;
+  --bg-2: #12140c;
+  --surface: #1a1d12;
+  --surface-2: #22261a;
+  --line: #343a26;
+  --text: #e6e8da;
+  --muted: #a8ad97;
+  --olive: #77813f;
+  --olive-bright: #9aa653;
+  --accent: #c2a94e; /* латунь шеврона */
+  --danger: #b5563c;
+  --ok: #7da05c;
+  --radius: 10px;
+  --maxw: 1080px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  line-height: 1.6;
+  font-size: 17px;
+}
+
+a { color: var(--olive-bright); }
+a:hover { color: var(--accent); }
+
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+
+/* ---------- Шапка ---------- */
+.site-header {
+  background: linear-gradient(180deg, #171a0f, var(--bg-2));
+  border-bottom: 2px solid var(--olive);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.header-in {
+  display: flex; align-items: center; gap: 14px;
+  padding: 10px 0;
+}
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+.brand:hover { color: var(--text); }
+.brand .emblem { flex: 0 0 auto; height: 48px; width: auto; }
+.brand-name { font-weight: 700; letter-spacing: .12em; font-size: 20px; text-transform: uppercase; }
+.brand-name small { display: block; font-size: 11px; letter-spacing: .3em; color: var(--accent); font-weight: 600; }
+
+.main-nav { margin-left: auto; }
+.main-nav ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.main-nav a {
+  display: block; padding: 8px 12px; border-radius: 6px;
+  color: var(--muted); text-decoration: none; font-size: 15px; letter-spacing: .04em;
+}
+.main-nav a:hover { color: var(--text); background: var(--surface); }
+.main-nav a.active { color: var(--accent); background: var(--surface); box-shadow: inset 0 -2px 0 var(--accent); }
+
+/* мобильное меню — без JS: чекбокс-хак */
+.nav-toggle { display: none; }
+.nav-burger { display: none; margin-left: auto; cursor: pointer; padding: 8px; }
+.nav-burger span { display: block; width: 26px; height: 3px; background: var(--accent); margin: 5px 0; border-radius: 2px; }
+.nav-toggle:focus-visible ~ .nav-burger { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+/* ---------- Герой ---------- */
+.hero {
+  background:
+    repeating-linear-gradient(45deg, rgba(119,129,63,.05) 0 14px, transparent 14px 28px),
+    linear-gradient(180deg, var(--bg-2), var(--bg));
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  padding: 64px 0 56px;
+}
+.hero .emblem { margin-bottom: 18px; height: 120px; width: auto; }
+.hero h1 { margin: 0 0 8px; font-size: 44px; letter-spacing: .06em; text-transform: uppercase; }
+.hero h1 .id7 { color: var(--accent); }
+.hero .tagline { color: var(--muted); font-size: 19px; margin: 0 auto 26px; max-width: 640px; }
+.btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn {
+  display: inline-block; padding: 12px 22px; border-radius: 8px; text-decoration: none;
+  font-weight: 600; letter-spacing: .05em; border: 1px solid var(--olive);
+  color: var(--text); background: var(--surface);
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.primary { background: var(--olive); border-color: var(--olive); color: #0c0e08; }
+.btn.primary:hover { background: var(--olive-bright); color: #0c0e08; }
+
+/* ---------- Секции и карточки ---------- */
+section.block { padding: 44px 0 8px; }
+h2.sec {
+  font-size: 26px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 6px;
+}
+h2.sec::after { content: ""; display: block; width: 64px; height: 3px; background: var(--accent); margin-top: 8px; }
+.sec-sub { color: var(--muted); margin: 0 0 22px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.grid-2 { grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr)); }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 20px; border-top: 3px solid var(--olive);
+}
+.card h3 { margin: 0 0 8px; font-size: 19px; }
+.card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+.card .tag {
+  display: inline-block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--accent); border: 1px solid var(--accent); border-radius: 20px; padding: 2px 10px; margin-bottom: 10px;
+}
+
+.trailer-frame { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--olive); border-radius: var(--radius); padding: 12px; }
+.trailer-frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border-radius: 6px; }
+.trailer-meta { color: var(--muted); font-size: 14.5px; margin: 10px 2px 2px; }
+.trailer-slogan { text-align: center; margin: 20px auto 4px; max-width: 720px; }
+.trailer-slogan .en { display: block; font-size: 24px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.trailer-slogan .ru { display: block; margin-top: 6px; font-size: 18px; color: var(--text); letter-spacing: .03em; }
+@media (max-width: 420px) { .trailer-slogan .en { font-size: 19px; } .trailer-slogan .ru { font-size: 16px; } }
+
+.news-item { border-left: 3px solid var(--olive); padding: 4px 0 4px 16px; margin-bottom: 22px; }
+.news-item time { color: var(--accent); font-size: 14px; letter-spacing: .1em; text-transform: uppercase; }
+.news-item h3 { margin: 4px 0 6px; font-size: 20px; }
+.news-item p { margin: 0; color: var(--muted); }
+
+.status-table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.status-table th, .status-table td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.status-table th { color: var(--muted); font-weight: 600; width: 220px; letter-spacing: .03em; }
+.status-table tr:last-child th, .status-table tr:last-child td { border-bottom: none; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--ok); margin-right: 8px; box-shadow: 0 0 8px var(--ok); }
+
+.note {
+  background: var(--surface-2); border: 1px dashed var(--olive); border-radius: var(--radius);
+  padding: 14px 18px; color: var(--muted); font-size: 15px; margin: 22px 0;
+}
+
+.rules-list { counter-reset: rule; list-style: none; padding: 0; margin: 0; }
+.rules-list li {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px 18px 16px 64px; margin-bottom: 12px; position: relative; color: var(--muted);
+}
+.rules-list li::before {
+  counter-increment: rule; content: counter(rule, decimal-leading-zero);
+  position: absolute; left: 18px; top: 14px; color: var(--accent); font-weight: 700; font-size: 20px;
+}
+.rules-list li strong { color: var(--text); display: block; margin-bottom: 2px; }
+
+.team-role { color: var(--accent); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 6px; }
+
+/* ---------- Гайды ---------- */
+.guide-h { font-size: 21px; margin: 30px 0 6px; letter-spacing: .04em; }
+.guide-h:first-of-type { margin-top: 6px; }
+.guide-sub { color: var(--muted); margin: 0 0 14px; font-size: 15.5px; }
+.craft-table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-bottom: 8px; }
+.craft-table th, .craft-table td { text-align: left; padding: 9px 16px; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+.craft-table thead th { color: var(--accent); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; font-size: 13px; background: var(--surface-2); }
+.craft-table td:first-child { color: var(--text); font-weight: 600; width: 46%; }
+.craft-table td:last-child { color: var(--muted); }
+.craft-table tr:last-child td { border-bottom: none; }
+.med-guide p { color: var(--muted); margin: 0 0 12px; }
+.med-guide .med-title { color: var(--text); font-weight: 700; font-size: 19px; margin-bottom: 2px; }
+.med-guide .med-subtitle { color: var(--accent); font-weight: 600; letter-spacing: .08em; margin-bottom: 14px; }
+.med-guide h4 { color: var(--text); font-size: 16px; letter-spacing: .06em; margin: 20px 0 8px; }
+.med-guide ul { margin: 0 0 14px; padding-left: 22px; color: var(--muted); }
+.med-guide li { margin-bottom: 6px; }
+
+/* ---------- Подвал ---------- */
+.site-footer {
+  margin-top: 56px; border-top: 2px solid var(--olive);
+  background: var(--bg-2); color: var(--muted); font-size: 14.5px;
+}
+.footer-in { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; padding: 22px 0; }
+.footer-in .right { margin-left: auto; }
+
+/* ---------- Адаптивность ---------- */
+@media (max-width: 860px) {
+  .nav-toggle { display: block; position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .nav-burger { display: block; }
+  .main-nav {
+    position: absolute; left: 0; right: 0; top: 100%;
+    background: var(--bg-2); border-bottom: 2px solid var(--olive);
+    display: none;
+  }
+  .nav-toggle:checked ~ .main-nav { display: block; }
+  .main-nav ul { flex-direction: column; padding: 10px 20px 16px; }
+  .main-nav a { padding: 10px 8px; }
+  .hero h1 { font-size: 32px; }
+  .status-table th { width: 140px; }
+}
+
+@media (max-width: 420px) {
+  body { font-size: 16px; }
+  .hero { padding: 44px 0 40px; }
+  .hero h1 { font-size: 27px; }
+  .grid, .grid-2 { grid-template-columns: 1fr; }
+  .brand-name { font-size: 17px; }
+  .brand .emblem { height: 40px; }
+  .hero .emblem { height: 96px; }
+  .footer-in .right { margin-left: 0; }
+}
+
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html">
+      <img class="emblem" src="emblem.png" alt="Круглый шеврон 7th ID Vikings — бородатый викинг в рогатом шлеме и скрещённые топоры" width="48" height="48">
+      <span class="brand-name">7th ID<small>Vikings PVE</small></span>
+    </a>
+    <button class="nav-burger" type="button" id="nav-burger" aria-label="Меню" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
+    <nav class="main-nav" id="main-nav">
+      <ul>
+        <li><a href="index.html" class="active">Главная</a></li>
+        <li><a href="news.html">Новости</a></li>
+        <li><a href="guides.html">Гайды</a></li>
+        <li><a href="status.html">Статус сервера</a></li>
+        <li><a href="modules.html">Модули</a></li>
+        <li><a href="rules.html">Правила</a></li>
+        <li><a href="team.html">Команда</a></li>
+        <li><a href="credits.html">Благодарности</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="page" data-page="index" data-title="7th ID Vikings PVE — официальный сайт сервера DayZ" data-default="1">
+<div class="hero">
+  <div class="wrap">
+    <img class="emblem" src="emblem.png" alt="Круглый шеврон 7th ID Vikings — бородатый викинг в рогатом шлеме и скрещённые топоры" width="120" height="120">
+    <h1><span class="id7">7th ID</span> Vikings PVE</h1>
+    <p class="tagline">Штаб подразделения и дом PVE-сервера DayZ: собственный набор модулей, живая медицина, дроны-разведчики и события в Черноруссии.</p>
+    <div class="btn-row">
+      <a class="btn primary" href="status.html">Статус сервера</a>
+      <a class="btn" href="#trailer">Смотреть трейлер</a>
+      <a class="btn" href="modules.html">Наши модули</a>
+      <a class="btn" href="https://github.com/vikingsas/DayZ">GitHub проекта</a>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section class="block" id="trailer">
+    <h2 class="sec">Официальный трейлер</h2>
+    <p class="sec-sub"><strong>7th ID VIKINGS — THE REASON WE SURVIVE.</strong> Двухминутный фильм о мире, потерявшем всё, и о людях, которые нашли друг друга: от пустых улиц и одинокого костра — к братству, флагу и возвращению домой. Главная версия — без закадрового голоса: историю ведёт только музыка Northern Ashes и живые звуки Черноруссии.</p>
+    <div class="trailer-frame">
+      <video controls preload="metadata" poster="poster.jpg" playsinline>
+        <source src="trailer-v5.mp4" type="video/mp4">
+        Ваш браузер не поддерживает встроенное видео — <a href="trailer-v5.mp4">открыть трейлер файлом (MP4)</a>.
+      </video>
+      <p class="trailer-meta">«7th ID VIKINGS — THE REASON WE SURVIVE» · 2:00 · музыка — Northern Ashes, без закадрового голоса · премьера 8 декабря 2026</p>
+    </div>
+    <p class="trailer-slogan">
+      <span class="en">Alone, you survive. Together, you live.</span>
+      <span class="ru">В одиночку ты выживаешь. Вместе — ты живёшь.</span>
+    </p>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">О сервере</h2>
+    <p class="sec-sub">«7th ID Vikings PVE» — дружеский PVE-сервер DayZ (версия игры 1.30, карта — Черноруссия). Сервер работает на собственном наборе модулей 7th ID, который разрабатывает и проверяет команда проекта: каждое изменение проходит аудит кода и игровые тесты на стенде, прежде чем попасть на боевой сервер.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Режим PVE</h3>
+        <p>Никаких убийств игроков: противники — заражённые, рейдеры-боты, дикие события и сам Чернорусский климат. Яркие ночи и отключённый расход выносливости делают выживание честным, а не утомительным.</p>
+      </div>
+      <div class="card">
+        <h3>Свои модули</h3>
+        <p>Медицина, подавление огнём, регистрация попаданий по зонам тела, слух ботов с учётом глушителей, FPV-дрон Scout-01 и меню подразделения — всё это собственный код 7th ID, а не сборная солянка.</p>
+      </div>
+      <div class="card">
+        <h3>События и техника</h3>
+        <p>Орды и конвои с метками на карте, мутант в заражённых зонах, а для души — Harley-Davidson Fat Boy 1991 года. Шевроны подразделения носят на форме — как положено.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">Последние новости</h2>
+    <p class="sec-sub">Коротко о главном — полная лента на странице <a href="news.html">новостей</a>.</p>
+    <div class="news-item">
+      <time>8 декабря 2026</time>
+      <h3>Премьера трейлера: 7th ID VIKINGS — THE REASON WE SURVIVE</h3>
+      <p>Новый официальный трейлер проекта — уже на <a href="index.html">главной странице</a>. Две минуты истории без единого слова за кадром: только музыка Northern Ashes. Alone, you survive. Together, you live.</p>
+    </div>
+    <div class="news-item">
+      <time>5 декабря 2026</time>
+      <h3>Четыре мода вернулись на сервер — теперь их 51</h3>
+      <p>BoomLay's Craftables, BoomLay's Things, TWK Craftables и BS Base Building снова в составе. Снаряжение FOG теперь спавнится в луте, а чертёж BSBB можно найти в редком луте или купить у трейдера инструментов. Подробности — на странице <a href="news.html">новостей</a>.</p>
+    </div>
+    <div class="news-item">
+      <time>1 декабря 2026</time>
+      <h3>Сервер открыт: 7th ID Vikings PVE/PVP</h3>
+      <p>Сервер вышел в публичную эксплуатацию на арендованном узле в Монреале: релизный состав RC1, 50 модов официальной коллекции Steam — и официальный трейлер уже на главной странице.</p>
+    </div>
+    <div class="news-item">
+      <time>21 ноября 2026</time>
+      <h3>Полный состав 7th ID — на боевом сервере</h3>
+      <p>Весь проверенный на стенде набор модулей подразделения развёрнут на основном сервере.</p>
+    </div>
+    <div class="news-item">
+      <time>21 ноября 2026</time>
+      <h3>Harley-Davidson Fat Boy выехал на дороги Черноруссии</h3>
+      <p>Мотоцикл доступен на сервере, вид от третьего лица на нём работает.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">Сообщество</h2>
+    <p class="sec-sub">С 1 декабря 2026 года сервер открыт для игроков: адрес подключения и коллекция модов — на странице <a href="status.html">статуса сервера</a>. Разработка набора 7th ID открыта в репозитории проекта: там живут код, аудиты и планы подразделения.</p>
+    <div class="btn-row" style="justify-content:flex-start">
+      <a class="btn primary" href="https://github.com/vikingsas/DayZ">Репозиторий на GitHub</a>
+      <a class="btn" href="team.html">Познакомиться с командой</a>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<div class="page" data-page="news" data-title="Новости — 7th ID Vikings PVE">
+<main class="wrap">
+
+  <section class="block">
+    <h2 class="sec">Новости подразделения</h2>
+    <p class="sec-sub">Сводки штаба: что развёрнуто, что проверено, что едет дальше.</p>
+
+    <div class="news-item">
+      <time>8 декабря 2026</time>
+      <h3>Премьера трейлера: 7th ID VIKINGS — THE REASON WE SURVIVE / Trailer premiere: THE REASON WE SURVIVE</h3>
+      <p><strong>EN:</strong> The new official trailer of the project is live on the <a href="index.html">front page</a>. Two minutes, five acts: a world after the catastrophe, loneliness, the campfire where brotherhood begins, the road — and coming home. The main version has no voiceover: the story is told by the music of Northern Ashes alone, whose chorus carries the film's title — "You're the reason we survive". Alone, you survive. Together, you live.</p>
+      <p style="margin-top:10px"><strong>RU:</strong> Новый официальный трейлер проекта опубликован на <a href="index.html">главной странице</a> сайта. Две минуты, пять актов: мир после катастрофы, одиночество, костёр, у которого рождается братство, дорога — и возвращение домой. Главная версия — без закадрового голоса: историю ведёт только музыка Northern Ashes, в припеве которой звучит название фильма — «You're the reason we survive». В одиночку ты выживаешь. Вместе — ты живёшь.</p>
+    </div>
+
+    <div class="news-item">
+      <time>5 декабря 2026</time>
+      <h3>Четыре мода вернулись на сервер / Four mods are back on the server</h3>
+      <p><strong>EN:</strong> Four mods are back on the server! BoomLay's Craftables, BoomLay's Things (craftable furniture), TWK Craftables and BS Base Building have returned to the live server. The server now runs 51 mods. Also new: Forward Operator Gear (FOG) equipment now spawns in loot across Chernarus, and the BSBB Blueprint can be found in rare loot or bought from the Tools trader. Happy surviving!</p>
+      <p style="margin-top:10px"><strong>RU:</strong> На сервер вернулись четыре мода! BoomLay's Craftables, BoomLay's Things (крафтящаяся мебель), TWK Craftables и BS Base Building снова в составе боевого сервера. Теперь на сервере 51 мод. И ещё: снаряжение Forward Operator Gear (FOG) теперь спавнится в луте по всему Черноруси, а чертёж BSBB можно найти в редком луте или купить у трейдера инструментов. Удачного выживания!</p>
+      <p style="margin-top:10px">Рецепты новых крафтовых модов — в новом разделе <a href="guides.html">«Гайды»</a>.</p>
+    </div>
+
+    <div class="news-item">
+      <time>1 декабря 2026</time>
+      <h3>Сервер открыт: 7th ID Vikings PVE/PVP — публичный запуск и официальный трейлер</h3>
+      <p>Сервер вышел в публичную эксплуатацию на арендованном узле ZentexNode (Монреаль, Канада). Адрес подключения — <strong>montrealca.zentexnode.com:25049</strong>, имя сервера — «7th ID Vikings PVE/PVP», вместимость — 60 игроков. На узле развёрнут релизный состав RC1 набора 7th ID (медицина 0.10.110 и остальные модули финальной сборки) и фракции SevenID Factions: стороны WEST / EAST / INDEP, захват территорий и PvP-зоны на военных базах. Полный состав — 50 модов — собран в официальной коллекции Steam <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3848830766">«7th ID Vikings PVE/PVP - Server Mods»</a>: подписка на коллекцию подтягивает всё необходимое для захода, а наши моды опубликованы в Workshop отдельно — <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3848815239">@7thID</a>, <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3848815309">@SevenID_Factions</a> и <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3848815354">@VikingsLoadingScreen</a>. Ежедневные рестарт и резервное копирование — в 09:00 UTC. И главное к открытию: официальный трейлер сервера утверждён владельцем и опубликован — смотрите его на <a href="index.html">главной странице</a> сайта. Три минуты Черноруссии: поля, деревни и леса, бойцы с шевронами подразделения, бой за Черногорск, рейдеры и аирдропы. Survival is not enough. Become a legend. До встречи в Черноруссии!</p>
+    </div>
+
+    <div class="news-item">
+      <time>21 ноября 2026</time>
+      <h3>Боевой деплой полного состава 7th ID</h3>
+      <p>По решению владельца весь проверенный на стенде состав развёрнут на основном сервере: 23 PBO собственных модулей подразделения (медицина 0.10.52, подавление, попадания, слух ботов, дрон v7.18, шевроны и остальные) в общем составе из 46 модов. Перед деплоем состав прошёл холодные старты стенда без ошибок кода и игровые проверки владельца.</p>
+    </div>
+
+    <div class="news-item">
+      <time>21 ноября 2026</time>
+      <h3>Harley-Davidson Fat Boy — на сервере</h3>
+      <p>Мотоцикл MBM Harley-Davidson Fat Boy добавлен в состав сервера. Собственный модуль Bike3PP закрыл вид от третьего лица на мотоцикле — владелец подтвердил поездку вживую: «Харлей работает».</p>
+    </div>
+
+    <div class="news-item">
+      <time>21 ноября 2026</time>
+      <h3>Шевроны v0.3.1 и комплект из 24 дизайнов — в игре</h3>
+      <p>Шевроны подразделения переделаны по фотометрии реальной модели нашивки: эмблема вписана в полотно, края и центрирование проверены. Владелец подтвердил оба комплекта непосредственно на персонаже.</p>
+    </div>
+
+    <div class="news-item">
+      <time>21 ноября 2026</time>
+      <h3>Лут: военная форма — только модовая</h3>
+      <p>По решению владельца ванильная военная одежда убрана из спавна лута; военная форма на сервере — только модовая (MMG). Гражданская одежда, полицейский комплект и снаряжение заражённых зон остались как были.</p>
+    </div>
+
+    <div class="news-item">
+      <time>20 ноября 2026</time>
+      <h3>Мутант SMCS и медицина AMS/AMI одобрены</h3>
+      <p>Скин мутанта SMCS_Mutant прошёл игровую проверку владельца, его запас здоровья снижен по его же решению — мутант силён, но честен. Медицинская пара AdditionalMedicSupplies и Advanced Medicines and Items закрывает пробелы ростера SevenID Medical — владелец осмотрел витрину в игре и подтвердил: «По медицине подтверждаю, есть, закрываем вопрос».</p>
+    </div>
+
+  </section>
+
+</main>
+</div>
+
+<div class="page" data-page="guides" data-title="Гайды — 7th ID Vikings PVE">
+<main class="wrap">
+
+  <section class="block">
+    <h2 class="sec">Гайды</h2>
+    <p class="sec-sub">Практические руководства по системам сервера: медицина и крафт. Гайды пишут игроки и команда подразделения.</p>
+
+    <h3 class="guide-h">Гайд по медицине</h3>
+    <p class="guide-sub">Автор — SpiritOfNet. Как работает медицинская система сервера: раны, кровотечения, жгуты, переливания и помощь раненым.</p>
+    <div class="med-guide">
+      <p class="med-title">📋 Гайд по медицине — от @SpiritOfNet</p>
+      <p class="med-subtitle">7th ID MEDICAL — КРАТКИЙ ГАЙД</p>
+      <p>Ctrl+H — открыть медменю. Чтобы осмотреть другого игрока, подойди и наведи на него прицел. В меню выбери нужную часть тела. При лечении другого игрока бинты, жгуты, уколы и капельницы сначала берутся у пациента, затем у медика.</p>
+      <h4>КАКУЮ ПОВЯЗКУ ВЫБРАТЬ</h4>
+      <ul>
+        <li>Обычный бинт — порезы и лёгкие раны. Если бинта нет, подойдёт тряпка.</li>
+        <li>Packing bandage — глубокие пулевые и рваные раны.</li>
+        <li>Elastic bandage — когда нужно быстро остановить кровь. Рана под ней чаще открывается снова.</li>
+        <li>QuikClot dressing — для неглубоких ран. Накладывается дольше, зато держится лучше.</li>
+      </ul>
+      <p>Тяжёлой ране может понадобиться несколько перевязок. Жгут ставится только на руку или ногу. Сначала перевяжи раны, потом сними жгут. Уколы и капельницы в конечность под жгутом начинают действовать после его снятия.</p>
+      <h4>ЧЕМ ЛЕЧИТЬ</h4>
+      <ul>
+        <li>Боль — обезболивающая таблетка, если пациент в сознании. При сильной боли — морфин. Он снижает пульс, поэтому проверь пульс перед уколом.</li>
+        <li>Перелом ноги — наложи шину и дай перелому время зажить.</li>
+        <li>Ушиб или сотрясение — проходят со временем. От боли поможет обезболивающее.</li>
+        <li>Большая кровопотеря — сперва останови кровь. Физраствор помогает стабилизировать давление. Переливание восполняет кровь. Перед ним проверь совместимость.</li>
+        <li>Пациент без сознания — проверь пульс. Если пульса нет, выбери грудь и начни СЛР. Эпинефрин повышает пульс. Продолжай останавливать кровотечение.</li>
+        <li>Рана открывается снова — перевяжи её, затем выбери Stitch Wound с хирургическим набором. Шов удержит рану закрытой. Для полного лечения выбери Surgery (Full). Пациент должен быть в сознании, все раны перевязаны, уровень крови — не ниже 80%.</li>
+      </ul>
+    </div>
+
+    <h3 class="guide-h">Рецепты крафта</h3>
+    <p class="guide-sub">Полные списки рецептов крафтовых модов сервера — ниже приведены все рецепты каждого мода. Крафт везде — совмещением предметов в инвентаре: перетащите один предмет на другой.</p>
+
+    <h3 class="guide-h">Мебель — BoomLay's Things</h3>
+    <p class="guide-sub">Сначала крафтится поддон (Pallet): доски + гвозди. Дальше из поддона собираются наборы мебели (Kit), которые разворачиваются в готовые предметы.</p>
+    <table class="craft-table">
+      <thead><tr><th>Предмет</th><th>Ингредиенты</th></tr></thead>
+      <tbody>
+        <tr><td>Набор «Ящик из поддона» (Pallet Box Kit)</td><td>4 доски + 1 поддон</td></tr>
+        <tr><td>Набор «Кровать из поддона» (Pallet Bed Kit)</td><td>5 досок + 1 поддон</td></tr>
+        <tr><td>Набор «Шкаф из поддона» (Pallet Cabinet Kit)</td><td>5 досок + 1 поддон</td></tr>
+        <tr><td>Набор «Стол из поддона» (Pallet Table Kit)</td><td>5 досок + 1 поддон</td></tr>
+        <tr><td>Набор «Диван» (Sofa Kit)</td><td>5 досок + 1 поддон</td></tr>
+        <tr><td>Набор «Сборник воды» (Rain Collector Kit)</td><td>4 металлических листа + 1 поддон</td></tr>
+        <tr><td>Набор «Особый предмет» (Special Item Kit)</td><td>5 досок + 1 поддон</td></tr>
+        <tr><td>Набор «Печка-бочка» (Stove Barrel Kit)</td><td>ножовка + бочка</td></tr>
+        <tr><td>Старый ящик (Old Crate)</td><td>10 досок + 24 гвоздя</td></tr>
+        <tr><td>Каркас поддона (Pallet Frame)</td><td>4 доски + 24 гвоздя</td></tr>
+      </tbody>
+    </table>
+    <p class="guide-sub">Холодильник, лампы, ковры, картины и растения рецептов не имеют — только лут и трейдер.</p>
+
+    <h3 class="guide-h">BoomLay's Craftables</h3>
+    <table class="craft-table">
+      <thead><tr><th>Предмет</th><th>Ингредиенты</th></tr></thead>
+      <tbody>
+        <tr><td>Свеча ×2</td><td>моток пряжи + воск</td></tr>
+        <tr><td>Спальный мешок (набор)</td><td>швейный набор (любой) + ткань</td></tr>
+        <tr><td>Самодельный топор</td><td>длинная рукоять + верёвка</td></tr>
+        <tr><td>Самодельный молоток</td><td>короткая рукоять + верёвка</td></tr>
+        <tr><td>Самодельный топорик</td><td>короткая рукоять + верёвка</td></tr>
+        <tr><td>Самодельный нож</td><td>палка + детали консервной банки</td></tr>
+        <tr><td>Самодельная лопата</td><td>длинная рукоять + верёвка</td></tr>
+        <tr><td>Самодельная кувалда</td><td>длинная рукоять + верёвка</td></tr>
+        <tr><td>Самодельная пила</td><td>короткая рукоять + верёвка</td></tr>
+        <tr><td>Швейный набор самодельный</td><td>пряжа + крючок (металл или кость)</td></tr>
+        <tr><td>Кожаный швейный набор самодельный</td><td>пряжа + заточенная отвёртка</td></tr>
+        <tr><td>Скотч самодельный</td><td>пряжа + древесная смола (или эпоксидная шпатлёвка)</td></tr>
+        <tr><td>Точильный камень самодельный</td><td>каменный нож + каменный нож</td></tr>
+        <tr><td>Моток пряжи ×2</td><td>верёвка + нож (любой режущий инструмент)</td></tr>
+        <tr><td>Воск</td><td>сало (Lard) + нож</td></tr>
+        <tr><td>Древесная смола</td><td>кора дуба или берёзы + нож</td></tr>
+        <tr><td>Детали консервной банки</td><td>пустая банка + плоскогубцы (или нож)</td></tr>
+        <tr><td>Банка-фляга</td><td>пустая банка + детали банки</td></tr>
+        <tr><td>Банка-лампа ×2</td><td>пустая банка + детали банки</td></tr>
+        <tr><td>Заточенная отвёртка</td><td>отвёртка + точильный камень (любой)</td></tr>
+        <tr><td>Длинная рукоять</td><td>длинная палка + нож</td></tr>
+        <tr><td>Короткая рукоять</td><td>палка + плоскогубцы (или нож)</td></tr>
+        <tr><td>Колючая проволока</td><td>металлическая проволока + гвоздь</td></tr>
+        <tr><td>Бумажная этикетка</td><td>бумага + ручка (любой цвет)</td></tr>
+        <tr><td>Разборка: колючая проволока → проволока</td><td>колючая проволока + плоскогубцы</td></tr>
+        <tr><td>Разборка: проволока → гвозди</td><td>металлическая проволока + плоскогубцы</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="guide-h">TWK Craftables</h3>
+    <table class="craft-table">
+      <thead><tr><th>Предмет</th><th>Ингредиенты</th></tr></thead>
+      <tbody>
+        <tr><td>Гвозди</td><td>плоскогубцы + колючая проволока</td></tr>
+        <tr><td>Точильный камень</td><td>малый камень + малый камень</td></tr>
+        <tr><td>Самодельный топорик TWK</td><td>метла + металлический лист</td></tr>
+        <tr><td>Глушитель из трубы</td><td>ножовка + труба</td></tr>
+        <tr><td>Зажигалка 9V</td><td>скрепка + батарейка 9V</td></tr>
+        <tr><td>Гриль-бочка (основа)</td><td>ножовка + бочка</td></tr>
+        <tr><td>Гриль-бочка (подставка)</td><td>молоток + металлический лист</td></tr>
+        <tr><td>Гриль-бочка (целиком)</td><td>основа + подставка</td></tr>
+        <tr><td>Бита с лезвием</td><td>бейсбольная бита + металлический лист</td></tr>
+        <tr><td>Рюкзак-гитара</td><td>дубленая кожа + гитара</td></tr>
+        <tr><td>Набор «Фонарь из тыквы»</td><td>тыква + нож (любой режущий инструмент)</td></tr>
+        <tr><td>Вяленое мясо (Jerky)</td><td>сырое мясо (любое) + нож</td></tr>
+        <tr><td>Набор «Пугало»</td><td>тыква + метла</td></tr>
+        <tr><td>Граната из банки — корпус</td><td>гвоздь + банка газировки (любая)</td></tr>
+        <tr><td>Граната из банки</td><td>штифт гранаты + корпус</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="guide-h">BS Base Building</h3>
+    <p class="guide-sub">Строится не крафтом, а по чертежу BSBB_Blueprint: меню строительства, голограмма, затем каркас. Чертёж можно найти в редком луте или купить у трейдера инструментов.</p>
+    <table class="craft-table">
+      <thead><tr><th>Этап</th><th>Материалы</th></tr></thead>
+      <tbody>
+        <tr><td>Каркас</td><td>доски ×3 + гвозди ×6</td></tr>
+        <tr><td>Усиление T1</td><td>брёвна ×4 + доски ×7 + гвозди ×26</td></tr>
+      </tbody>
+    </table>
+
+  </section>
+
+</main>
+</div>
+
+<div class="page" data-page="status" data-title="Статус сервера — 7th ID Vikings PVE">
+<main class="wrap">
+
+  <section class="block">
+    <h2 class="sec">Статус сервера</h2>
+    <p class="sec-sub">Честный статичный снимок — по состоянию на 1 декабря 2026 года: сервер открыт на арендованном узле ZentexNode (Монреаль), релизный состав RC1.</p>
+
+    <table class="status-table">
+      <tr><th>Состояние</th><td><span class="dot"></span><span id="st-status">Работает</span></td></tr>
+      <tr><th>Название</th><td id="st-server">7th ID Vikings PVE/PVP</td></tr>
+      <tr><th>Режим</th><td id="st-mode">PVE/PVP</td></tr>
+      <tr><th>Игра</th><td id="st-game">DayZ 1.30</td></tr>
+      <tr><th>Карта</th><td>Черноруссия (Chernarus)</td></tr>
+      <tr><th>Состав</th><td id="st-mods">51 мод, включая собственные модули 7th ID (релиз RC1)</td></tr>
+      <tr><th>Подключение</th><td>montrealca.zentexnode.com:25049 · моды — <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3848830766">официальная коллекция Steam</a> (51 позиция)</td></tr>
+      <tr><th>Обновлено</th><td id="st-updated">1 декабря 2026, 16:18 (AST)</td></tr>
+    </table>
+
+    <div class="note">
+      <span id="st-note">Снимок от 01.12.2026: сервер открыт, узел ZentexNode (Монреаль), состав RC1.</span>
+      Эта страница — снимок на дату выше, а не живой мониторинг: она обновляется вручную при изменениях состава. Живой read-only статус (состояние процесса, логи RPT и script.log, список игроков) — следующий этап программы SevenID V3: Control Center уже умеет безопасно смотреть состояние сервера, веб-витрина к нему подключается отдельно и без права выполнять команды.
+    </div>
+  </section>
+
+</main>
+</div>
+
+<div class="page" data-page="modules" data-title="Модули 7th ID — 7th ID Vikings PVE">
+<main class="wrap">
+
+  <section class="block">
+    <h2 class="sec">Модули 7th ID</h2>
+    <p class="sec-sub">Собственный набор подразделения. Здесь перечислено только то, что реально работает на сервере и подтверждено игровыми тестами, — без обещаний «скоро будет».</p>
+
+    <div class="grid">
+      <div class="card">
+        <span class="tag">Медицина</span>
+        <h3>SevenID Medical</h3>
+        <p>Расширенная медицинская система: лечение ран и кровотечений, переливания с учётом доз, восстановление состояния после переподключения. Раненых ботов eAI можно лечить через медицинское меню — медик нужен и машинам войны.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Бой</span>
+        <h3>SevenID Combat</h3>
+        <p>Подавление огнём: близкий обстрел давит на персонажа — виньетка, дрожь, потеря точности. Проверка линии видимости учитывает стены и собственное оружие стрелка. После прекращения огня эффект спадает примерно за 15 секунд.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Бой</span>
+        <h3>SevenID Hits</h3>
+        <p>Регистрация попаданий по зонам тела с учётом коэффициентов брони: реестр на 115 классов брони и 12 типов пуль. Стопы засчитываются как нога — честно и без сюрпризов.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Скрытность</span>
+        <h3>SevenID Noise</h3>
+        <p>Слух ботов eAI учитывает глушители по-настоящему: интегральные стволы (VSS, AS VAL) и модовые глушители без шумовой характеристики в конфиге реально снижают слышимость выстрела. Бот, который вас увидел, глушителем не обмануть.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Разведка</span>
+        <h3>SevenID Drones — Scout-01</h3>
+        <p>FPV-дрон-разведчик: только разведка, без вооружения. Дальность связи 500 метров с мягкой стеной на границе, потолок 50 метров, HUD работает до 450 метров, время полёта — 10 минут.</p>
+      </div>
+      <div class="card">
+        <span class="tag">События</span>
+        <h3>SevenID Events</h3>
+        <p>Орды и конвои с метками на карте (первая миссия — через 5 минут после старта, далее каждые 25 минут) и мутант SMCS в заражённых зонах: силён, но по решению владельца — в меру.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Снаряжение</span>
+        <h3>SevenID Weapons</h3>
+        <p>Правило сервера: оружие спавнится везде и всегда только с магазином — в луте, у торговцев, у ботов и в ящиках событий. Обвесы в комплект не входят: их спавн в луте поднят отдельно.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Интерфейс</span>
+        <h3>SevenID Menu</h3>
+        <p>Меню подразделения из пяти окон: медицина, состояние и служебные функции в одном месте, без копания в ванильных интерфейсах.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Транспорт</span>
+        <h3>SevenID Bike3PP + Harley</h3>
+        <p>Вид от третьего лица на мотоциклах: штатный Vehicle3PP мотоциклы не покрывает в принципе, поэтому у подразделения свой модуль. Главный экспонат — MBM Harley-Davidson Fat Boy.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Форма</span>
+        <h3>SevenID Patches</h3>
+        <p>Шевроны подразделения на форме: собственные дизайны v0.3.1 и комплект из 24 дизайнов, в резиновом и тканевом исполнении. Центрирование и края проверены фотометрией по реальной модели нашивки и глазами владельца на персонаже.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      Полный состав сервера — 46 модов: рядом с собственными модулями работают DayZ Expansion, MMG и другие сторонние моды. Их авторы перечислены на странице <a href="credits.html">благодарностей</a>.
+    </div>
+  </section>
+
+</main>
+</div>
+
+<div class="page" data-page="rules" data-title="Правила сервера — 7th ID Vikings PVE">
+<main class="wrap">
+
+  <section class="block">
+    <h2 class="sec">Правила сервера</h2>
+    <p class="sec-sub">Короткий устав мирной Черноруссии. Сервер открыт для игроков, и правила здесь про уважение, а не про наказания.</p>
+
+    <ol class="rules-list">
+      <li><strong>Сервер — PVE.</strong> Убийства и умышленный вред другим игрокам запрещены. Противники — заражённые, боты-рейдеры и события, а не соседи по карте.</li>
+      <li><strong>Уважение к другим игрокам.</strong> Без оскорблений, травли и гриферства. Спор у костра решается разговором, а не стволом.</li>
+      <li><strong>Чужие постройки и имущество.</strong> Не разбирайте, не вскрывайте и не уносите чужое без разрешения владельца постройки — как принято в PVE-сообществе. Нашли открытую базу — это не приглашение.</li>
+      <li><strong>Без эксплойтов.</strong> Не используйте баги игры и модов ради выгоды. Нашли баг — сообщите владельцу сервера: подразделение чинит, а не пользуется.</li>
+      <li><strong>Честная торговля и помощь.</strong> Торговцы и экономика общие для всех. Новичкам принято помогать, а не обирать.</li>
+      <li><strong>Спорные ситуации.</strong> Решает владелец сервера. Его слово — последнее, но он слушает обе стороны.</li>
+    </ol>
+
+    <div class="note">
+      Правила могут дополняться по мере жизни сервера; актуальная редакция — на этой странице. Вопросы по правилам — владельцу сервера через сообщество.
+    </div>
+  </section>
+
+</main>
+</div>
+
+<div class="page" data-page="team" data-title="Команда — 7th ID Vikings PVE">
+<main class="wrap">
+
+  <section class="block">
+    <h2 class="sec">Команда подразделения</h2>
+    <p class="sec-sub">Кто строит, кто проверяет, кто ломает на тестах — чтобы на боевом сервере не ломалось.</p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="team-role">Основатель</div>
+        <h3>Ilia</h3>
+        <p>Основатель и владелец сервера. Принимает решения по составу и правилам, лично проверяет в игре всё, что доезжает до боевого сервера, — его «работает» — главный гейт проекта.</p>
+      </div>
+      <div class="card">
+        <div class="team-role">Ведущий разработчик</div>
+        <h3>Moose 🫎</h3>
+        <p>Ведущий разработчик набора 7th ID: архитектура, код, сборки, стендовые тесты и деплои. Ведёт проект и отвечает за то, чтобы обещанное совпадало с работающим.</p>
+      </div>
+      <div class="card">
+        <div class="team-role">Аудитор</div>
+        <h3>Астра 🦉</h3>
+        <p>Внешний аудитор проекта: проверяет планы и отчёты, координирует задания, ловит расхождения между словами и репозиторием. Ночной дозор не дремлет.</p>
+      </div>
+      <div class="card">
+        <div class="team-role">Ревьюер кода</div>
+        <h3>CodeRabbit 🐰</h3>
+        <p>Независимый ревьюер кода: читает каждый pull request построчно и находит то, что пропустили все остальные. В команде его зовут Реббет — с уважением и лёгкой опаской.</p>
+      </div>
+      <div class="card">
+        <div class="team-role">2D и ассеты</div>
+        <h3>Antigravity</h3>
+        <p>Графика и ассеты проекта: текстуры, шевроны и визуальные материалы подразделения.</p>
+      </div>
+      <div class="card">
+        <div class="team-role">Игрок и тестер</div>
+        <h3>jonikss</h3>
+        <p>Игрок сервера и тестер: второй клиент в парных проверках и живая игра, на которой видно то, что не видно из логов.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<div class="page" data-page="credits" data-title="Благодарности и сторонние моды — 7th ID Vikings PVE">
+<main class="wrap">
+
+  <section class="block">
+    <h2 class="sec">Благодарности</h2>
+    <p class="sec-sub">Сервер стоит не только на собственном коде: спасибо авторам сторонних модов, чья работа — часть нашего мира. Все права на сторонние моды принадлежат их авторам; моды используются на условиях, указанных на их страницах Workshop.</p>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <span class="tag">Медицина · визуалы</span>
+        <h3>The One Who Knocks (TOWK)</h3>
+        <p>Автор: Kyle (Steam: SHAD0W_D0G5). Визуальная часть медицинской линейки SevenID Medical. Спасибо за разрешение и за работу, которая выглядит как настоящая.</p>
+        <p style="margin-top:10px"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3786013374">Страница в Steam Workshop</a></p>
+      </div>
+      <div class="card">
+        <span class="tag">Медицина</span>
+        <h3>AdditionalMedicSupplies</h3>
+        <p>Турникеты, перевязочные материалы и шприцы, закрывшие пробелы собственного медицинского ростера.</p>
+        <p style="margin-top:10px"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2579252958">Страница в Steam Workshop</a></p>
+      </div>
+      <div class="card">
+        <span class="tag">Медицина</span>
+        <h3>Advanced Medicines and Items</h3>
+        <p>Медицинские сумки, шприцы и перевязочные материалы — вторая половина медицинской пары AMS/AMI на нашем сервере.</p>
+        <p style="margin-top:10px"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3034460305">Страница в Steam Workshop</a></p>
+      </div>
+      <div class="card">
+        <span class="tag">События · мутант</span>
+        <h3>CS_Mutant (SMCS_Mutant)</h3>
+        <p>Скин мутанта для событий SevenID Events — тот самый, от которого в заражённых зонах становится не по себе.</p>
+        <p style="margin-top:10px"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3131461361">Страница в Steam Workshop</a></p>
+      </div>
+      <div class="card">
+        <span class="tag">Транспорт</span>
+        <h3>MBM Harley-Davidson Fat Boy</h3>
+        <p>Тот самый Fat Boy 1991 года, ради которого у подразделения появился собственный модуль третьего лица для мотоциклов.</p>
+        <p style="margin-top:10px"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3665840738">Страница в Steam Workshop</a></p>
+      </div>
+      <div class="card">
+        <span class="tag">Платформа</span>
+        <h3>Фундамент сервера</h3>
+        <p>DayZ Expansion (миссии, рынок, ИИ-боты eAI и многое другое), MMG (снаряжение и форма), Community Framework (CF) и DabsFramework — без этих команд моддинг DayZ был бы другим. Спасибо.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      Если вы автор мода из состава сервера и хотите изменить формулировку благодарности или ссылку — напишите владельцу сервера через сообщество, поправим в тот же день.
+    </div>
+  </section>
+
+</main>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <div>© 2026 7th ID Vikings. Fan-проект, не аффилирован с Bohemia Interactive.</div>
+    <div class="right">Разработка: <a href="https://github.com/vikingsas/DayZ">github.com/vikingsas/DayZ</a></div>
+  </div>
+</footer>
+
+<script>
+// Значения выше вшиты в HTML (graceful fallback): страница корректна
+// и без status.json. Если файл доступен, поля обновляются из него.
+(function () {
+  var MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня",
+                "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+  function set(id, text) {
+    var el = document.getElementById(id);
+    if (el && text) el.textContent = text;
+  }
+  fetch("status.json")
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) {
+      if (d.status) set("st-status", d.status === "online" ? "Работает" : (d.status === "offline" ? "Остановлен" : d.status));
+      set("st-server", d.server);
+      set("st-mode", d.mode);
+      if (d.gameVersion) set("st-game", "DayZ " + d.gameVersion);
+      if (d.modsCount) set("st-mods", d.modsCount + " мод, включая собственные модули 7th ID (релиз RC1)");
+      if (d.updatedAt) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(d.updatedAt);
+        if (m) set("st-updated", parseInt(m[3], 10) + " " + MONTHS[parseInt(m[2], 10) - 1] + " " + m[1] + ", " + m[4] + ":" + m[5] + " (AST)");
+      }
+      set("st-note", d.note);
+    })
+    .catch(function () { /* остаются вшитые значения */ });
+})();
+</script>
+
+<script>
+// Многостраничная навигация прототипа внутри одного файла предпросмотра:
+// ссылки шапки (*.html) переключают страницы без перезагрузки, адрес — через hash.
+(function () {
+  var pages = Array.prototype.slice.call(document.querySelectorAll("[data-page]"));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".main-nav a"));
+  var burger = document.getElementById("nav-burger");
+  var nav = document.getElementById("main-nav");
+  if (burger && nav) {
+    burger.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+  function closeMenu() {
+    if (nav) nav.classList.remove("open");
+    if (burger) burger.setAttribute("aria-expanded", "false");
+  }
+  function nameFromHref(href) {
+    var m = /([a-z]+)\.html(?:#.*)?$/.exec(href || "");
+    return m ? m[1] : "index";
+  }
+  function show(name, push) {
+    var found = false;
+    pages.forEach(function (pg) {
+      var on = pg.getAttribute("data-page") === name;
+      pg.style.display = on ? "" : "none";
+      if (on) { found = true; document.title = pg.getAttribute("data-title"); }
+    });
+    if (!found) { show("index", false); return; }
+    navLinks.forEach(function (a) {
+      a.classList.toggle("active", nameFromHref(a.getAttribute("href")) === name);
+    });
+    closeMenu();
+    window.scrollTo(0, 0);
+    if (push) { try { history.pushState(null, "", "#" + name); } catch (e) {} }
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest ? ev.target.closest("a") : null;
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (/^[a-z]+\.html$/.test(href)) {
+      ev.preventDefault();
+      show(nameFromHref(href), true);
+    }
+  });
+  window.addEventListener("popstate", function () {
+    show((location.hash || "#index").slice(1), false);
+  });
+  show((location.hash || "#index").slice(1), false);
+})();
+</script>
+
+</body>
+</html>
