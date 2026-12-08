@@ -152,6 +152,13 @@ h2.sec::after { content: ""; display: block; width: 64px; height: 3px; backgroun
 .trailer-slogan .ru { display: block; margin-top: 6px; font-size: 18px; color: var(--text); letter-spacing: .03em; }
 @media (max-width: 420px) { .trailer-slogan .en { font-size: 19px; } .trailer-slogan .ru { font-size: 16px; } }
 
+.song-card { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: var(--radius); padding: 22px; }
+.song-card h3 { margin: 0 0 4px; font-size: 24px; letter-spacing: .02em; }
+.song-author { color: var(--accent); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 12px; }
+.song-card p { color: var(--muted); margin: 0 0 12px; font-size: 16px; }
+.song-quote { border-left: 3px solid var(--accent); padding: 6px 0 6px 14px; margin: 16px 0 18px; color: var(--text); font-size: 17px; font-style: italic; }
+.song-quote span { display: block; font-style: normal; color: var(--muted); font-size: 15px; margin-top: 4px; }
+
 .news-item { border-left: 3px solid var(--olive); padding: 4px 0 4px 16px; margin-bottom: 22px; }
 .news-item time { color: var(--accent); font-size: 14px; letter-spacing: .1em; text-transform: uppercase; }
 .news-item h3 { margin: 4px 0 6px; font-size: 20px; }
@@ -298,6 +305,22 @@ h2.sec::after { content: ""; display: block; width: 64px; height: 3px; backgroun
     </p>
   </section>
 
+  <section class="block" id="anthem">
+    <h2 class="sec">Гимн сообщества</h2>
+    <p class="sec-sub">Песня, в которой — всё, ради чего стоит выживать: дом, братство, верность и люди, которые ждут твоего возвращения.</p>
+    <div class="song-card">
+      <span class="tag" style="display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:20px;padding:2px 10px;margin-bottom:12px">Неофициальный гимн</span>
+      <h3>Where the Fire Still Burns</h3>
+      <p class="song-author">Автор — Астра 🦉 · 5:43 · на английском</p>
+      <p>Тёмный снег, холодное море — и огонь, который всё ещё горит. Астра написала эту песню о душе 7th ID VIKINGS: не об оружии и не о победах, а о людях, которые остаются вместе, даже когда весь мир вокруг рушится.</p>
+      <blockquote class="song-quote">“Where the fire still burns”<span>Там, где всё ещё горит огонь, тебя ждут дома.</span></blockquote>
+      <div class="btn-row" style="justify-content:flex-start">
+        <a class="btn primary" href="https://suno.com/s/J5cbqfeexku9le0n">Слушать на Suno</a>
+        <a class="btn" href="https://discord.gg/WFdw2T3Bf">Обсудить в Discord</a>
+      </div>
+    </div>
+  </section>
+
   <section class="block">
     <h2 class="sec">О сервере</h2>
     <p class="sec-sub">«7th ID Vikings PVE» — дружеский PVE-сервер DayZ (версия игры 1.30, карта — Черноруссия). Сервер работает на собственном наборе модулей 7th ID, который разрабатывает и проверяет команда проекта: каждое изменение проходит аудит кода и игровые тесты на стенде, прежде чем попасть на боевой сервер.</p>
@@ -320,6 +343,11 @@ h2.sec::after { content: ""; display: block; width: 64px; height: 3px; backgroun
   <section class="block">
     <h2 class="sec">Последние новости</h2>
     <p class="sec-sub">Коротко о главном — полная лента на странице <a href="news.html">новостей</a>.</p>
+    <div class="news-item">
+      <time>8 декабря 2026</time>
+      <h3>«Where the Fire Still Burns» — неофициальный гимн 7th ID</h3>
+      <p>Песня Астры о доме и людях, которые ждут у огня, теперь на главной странице — в разделе гимна сообщества, со ссылкой на Suno.</p>
+    </div>
     <div class="news-item">
       <time>8 декабря 2026</time>
       <h3>Премьера трейлера: 7th ID VIKINGS — THE REASON WE SURVIVE</h3>
@@ -366,6 +394,14 @@ h2.sec::after { content: ""; display: block; width: 64px; height: 3px; backgroun
   <section class="block">
     <h2 class="sec">Новости подразделения</h2>
     <p class="sec-sub">Сводки штаба: что развёрнуто, что проверено, что едет дальше.</p>
+
+    <div class="news-item">
+      <time>8 декабря 2026</time>
+      <h3>«Where the Fire Still Burns» — неофициальный гимн 7th ID</h3>
+      <p data-lang-block="en">Astra's song is now on the site as the community's unofficial anthem. “Where the Fire Still Burns” (5:43, in English) is not about survival itself, but about what makes survival worth it: home, brotherhood, loyalty and the people waiting for your return. Listen to it in the <a href="index.html">anthem section</a> on the front page or <a href="https://suno.com/s/J5cbqfeexku9le0n">on Suno</a>. Alone, you survive. Together, you live.</p>
+      <p data-lang-block="ru">Песня Астры теперь на сайте — как неофициальный гимн сообщества. «Where the Fire Still Burns» (5:43, на английском) — не просто о выживании, а о том, ради чего стоит выживать: о доме, братстве, верности и людях, которые ждут твоего возвращения. Слушайте её в <a href="index.html">разделе гимна</a> на главной странице или <a href="https://suno.com/s/J5cbqfeexku9le0n">на Suno</a>. В одиночку ты выживаешь. Вместе — ты живёшь.</p>
+      <p data-lang-block="uk">Пісня Астри тепер на сайті — як неофіційний гімн спільноти. «Where the Fire Still Burns» (5:43, англійською) — не просто про виживання, а про те, заради чого варто виживати: про дім, братерство, вірність і людей, які чекають твого повернення. Слухайте її в <a href="index.html">розділі гімну</a> на головній сторінці або <a href="https://suno.com/s/J5cbqfeexku9le0n">на Suno</a>. Наодинці ти виживаєш. Разом — ти живеш.</p>
+    </div>
 
     <div class="news-item">
       <time>8 декабря 2026</time>
@@ -883,6 +919,17 @@ h2.sec::after { content: ""; display: block; width: 64px; height: 3px; backgroun
   "Ваш браузер не поддерживает встроенное видео —": ["Your browser does not support embedded video —", "Ваш браузер не підтримує вбудоване відео —"],
   "открыть трейлер файлом (MP4)": ["open the trailer as a file (MP4)", "відкрити трейлер файлом (MP4)"],
   "В одиночку ты выживаешь. Вместе — ты живёшь.": ["Alone, you survive. Together, you live.", "Наодинці ти виживаєш. Разом — ти живеш."],
+  // --- Главная: гимн сообщества ---
+  "Гимн сообщества": ["Community anthem", "Гімн спільноти"],
+  "Песня, в которой — всё, ради чего стоит выживать: дом, братство, верность и люди, которые ждут твоего возвращения.": ["A song about everything worth surviving for: home, brotherhood, loyalty and the people waiting for you to come back.", "Пісня, у якій — усе, заради чого варто виживати: дім, братерство, вірність і люди, які чекають твого повернення."],
+  "Неофициальный гимн": ["Unofficial anthem", "Неофіційний гімн"],
+  "Автор — Астра 🦉 · 5:43 · на английском": ["Author — Astra 🦉 · 5:43 · in English", "Автор — Астра 🦉 · 5:43 · англійською"],
+  "Тёмный снег, холодное море — и огонь, который всё ещё горит. Астра написала эту песню о душе 7th ID VIKINGS: не об оружии и не о победах, а о людях, которые остаются вместе, даже когда весь мир вокруг рушится.": ["Dark snow, a cold sea — and a fire that still burns. Astra wrote this song about the soul of 7th ID VIKINGS: not about weapons and not about victories, but about people who stay together even when the whole world around them is falling apart.", "Темний сніг, холодне море — і вогонь, який досі горить. Астра написала цю пісню про душу 7th ID VIKINGS: не про зброю й не про перемоги, а про людей, які залишаються разом, навіть коли весь світ навколо руйнується."],
+  "Там, где всё ещё горит огонь, тебя ждут дома.": ["Where the fire still burns, home is waiting for you.", "Там, де досі горить вогонь, тебе чекають удома."],
+  "Слушать на Suno": ["Listen on Suno", "Слухати на Suno"],
+  "Обсудить в Discord": ["Discuss on Discord", "Обговорити в Discord"],
+  "«Where the Fire Still Burns» — неофициальный гимн 7th ID": ["“Where the Fire Still Burns” — the unofficial anthem of 7th ID", "«Where the Fire Still Burns» — неофіційний гімн 7th ID"],
+  "Песня Астры о доме и людях, которые ждут у огня, теперь на главной странице — в разделе гимна сообщества, со ссылкой на Suno.": ["Astra's song about home and the people waiting by the fire is now on the front page — in the community anthem section, with a link to Suno.", "Пісня Астри про дім і людей, які чекають біля вогню, тепер на головній сторінці — у розділі гімну спільноти, з посиланням на Suno."],
   // --- Главная: о сервере ---
   "О сервере": ["About the server", "Про сервер"],
   "«7th ID Vikings PVE» — дружеский PVE-сервер DayZ (версия игры 1.30, карта — Черноруссия). Сервер работает на собственном наборе модулей 7th ID, который разрабатывает и проверяет команда проекта: каждое изменение проходит аудит кода и игровые тесты на стенде, прежде чем попасть на боевой сервер.": ["“7th ID Vikings PVE” is a friendly DayZ PVE server (game version 1.30, map — Chernarus). The server runs the unit's own 7th ID module suite, developed and verified by the project team: every change passes a code audit and in-game bench tests before it reaches the live server.", "«7th ID Vikings PVE» — дружній PVE-сервер DayZ (версія гри 1.30, карта — Чорнорусія). Сервер працює на власному наборі модулів 7th ID, який розробляє та перевіряє команда проєкту: кожна зміна проходить аудит коду й ігрові тести на стенді, перш ніж потрапити на бойовий сервер."],
